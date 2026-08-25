@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Complete Trading Dictionary for Beginners</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@300;400;600;700&display=swap');
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #d69e2e;
+            --text: #2d3748;
+            --text-light: #4a5568;
+            --bg: #faf9f6;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --danger: #e53e3e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        .book-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            box-shadow: 0 0 60px rgba(0,0,0,0.08);
+            min-height: 100vh;
+        }
+        .cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+        .cover-badge {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            z-index: 1;
+        }
+        .cover h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .cover-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            z-index: 1;
+        }
+        .cover-khmer {
+            font-size: 18px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            z-index: 1;
+        }
+        .cover-divider {
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            margin: 30px 0;
+            z-index: 1;
+        }
+        .cover-meta {
+            font-size: 14px;
+            opacity: 0.7;
+            z-index: 1;
+        }
+        .cover-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        .toc-page {
+            padding: 60px 50px;
+            background: var(--card-bg);
+        }
+        .toc-title {
+            font-family: 'Merriweather', serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+        .toc-khmer {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        .toc-list {
+            list-style: none;
+            columns: 2;
+            column-gap: 40px;
+        }
+        .toc-list li {
+            break-inside: avoid;
+            margin-bottom: 12px;
+            padding: 10px 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 3px solid var(--secondary);
+            transition: all 0.2s;
+        }
+        .toc-list li:hover {
+            background: #edf2f7;
+            transform: translateX(5px);
+        }
+        .toc-list a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+        }
+        .toc-list .toc-kh {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+        .section {
+            padding: 50px;
+            border-top: 1px solid var(--border);
+        }
+        .section-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 50px;
+            margin: 0;
+            position: relative;
+        }
+        .section-header h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .section-header .section-khmer {
+            font-size: 16px;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+        .section-number {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 72px;
+            font-weight: 900;
+            opacity: 0.15;
+            font-family: 'Merriweather', serif;
+        }
+        .entry {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: box-shadow 0.2s;
+        }
+        .entry:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        .entry-header {
+            background: linear-gradient(90deg, #f7fafc, #edf2f7);
+            padding: 18px 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .entry-term {
+            font-family: 'Merriweather', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .entry-phonetic {
+            font-size: 13px;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 2px;
+        }
+        .entry-badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .entry-body {
+            padding: 25px;
+        }
+        .khmer-box {
+            background: #fffaf0;
+            border-left: 4px solid var(--accent);
+            padding: 15px 20px;
+            margin-bottom: 18px;
+            border-radius: 0 8px 8px 0;
+        }
+        .khmer-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .khmer-text {
+            font-size: 18px;
+            color: var(--primary);
+            line-height: 1.6;
+        }
+        .definition {
+            margin-bottom: 18px;
+        }
+        .definition-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .definition-text {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.8;
+        }
+        .example-box {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-top: 15px;
+        }
+        .example-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--success);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .example-text {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.7;
+            font-style: italic;
+        }
+        .example-khmer {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #9ae6b4;
+        }
+        .note-box {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+            border-radius: 8px;
+            padding: 15px 18px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--secondary);
+        }
+        .note-label {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+        .nav-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .highlight {
+            background: linear-gradient(120deg, rgba(214,158,46,0.2) 0%, rgba(214,158,46,0.2) 100%);
+            padding: 0 4px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .toc-list { columns: 1; }
+            .section { padding: 25px; }
+            .cover h1 { font-size: 36px; }
+            .nav-bar { padding: 12px 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="cover">
+            <div class="cover-icon">📊</div>
+            <div class="cover-badge">Beginner to Pro</div>
+            <h1>The Complete Trading<br>Dictionary</h1>
+            <div class="cover-subtitle">Essential Terms Every Trader Must Know</div>
+            <div class="cover-khmer">វចនានុក្រមពាក្យបច្ចេកទេសជួញដូរពេញលេញ</div>
+            <div class="cover-divider"></div>
+            <div class="cover-meta">
+                A Comprehensive Guide with Khmer Translations, Definitions & Real Examples<br>
+                មគ្គុទេសក៍ពេញលេញជាមួយការបកប្រែជាភាសាខ្មែរ និងឧទាហរណ៍ពិតប្រាកដ
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="nav-title">📘 Trading Dictionary</div>
+            <div class="nav-links">
+                <a href="#toc">Contents</a>
+                <a href="#basics">Basics</a>
+                <a href="#market">Market</a>
+                <a href="#priceaction">Price Action</a>
+                <a href="#smc">SMC/ICT</a>
+                <a href="#indicators">Indicators</a>
+                <a href="#risk">Risk</a>
+            </div>
+        </div>
+
+        <div class="toc-page" id="toc">
+            <h2 class="toc-title">Table of Contents</h2>
+            <div class="toc-khmer">មាតិកា</div>
+            <ul class="toc-list">
+                <li><a href="#basics">Chapter 1: Trading Basics<div class="toc-kh">មូលដ្ឋាននៃការជួញដូរ</div></a></li>
+                <li><a href="#market">Chapter 2: Market Structure<div class="toc-kh">រចនាសម្ព័ន្ធទីផ្សារ</div></a></li>
+                <li><a href="#priceaction">Chapter 3: Price Action Terms<div class="toc-kh">ពាក្យសម្ដីអំពីចលនាតម្លៃ</div></a></li>
+                <li><a href="#smc">Chapter 4: SMC & ICT Concepts<div class="toc-kh">គោលគំនិត SMC និង ICT</div></a></li>
+                <li><a href="#indicators">Chapter 5: Technical Indicators<div class="toc-kh">សូចនាករបច្ចេកទេស</div></a></li>
+                <li><a href="#candlestick">Chapter 6: Candlestick Patterns<div class="toc-kh">លំនាំទៀន</div></a></li>
+                <li><a href="#order">Chapter 7: Order Types<div class="toc-kh">ប្រភេទនៃការបញ្ជាទិញ</div></a></li>
+                <li><a href="#risk">Chapter 8: Risk Management<div class="toc-kh">ការគ្រប់គ្រងហានិភ័យ</div></a></li>
+                <li><a href="#psychology">Chapter 9: Trading Psychology<div class="toc-kh">ចិត្តសាស្រ្តនៃការជួញដូរ</div></a></li>
+                <li><a href="#advanced">Chapter 10: Advanced Terms<div class="toc-kh">ពាក្យបច្ចេកទេសកម្រិតខ្ពស់</div></a></li>
+            </ul>
+        </div>
+
+        <!-- CHAPTER 1: TRADING BASICS -->
+        <div class="section-header" id="basics">
+            <div class="section-number">01</div>
+            <h2>Trading Basics</h2>
+            <div class="section-khmer">មូលដ្ឋាននៃការជួញដូរ</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="broker">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Broker</div>
+                        <div class="entry-phonetic">/ˈbroʊ.kɚ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ឈ្មួញកណ្ដាល / ក្រុមហ៊ុនផ្សារភាគហ៊ុន — ជាអ្នកដែលធ្វើជាអន្តរការីរវាងអ្នកជួញដូរ និងទីផ្សារ ដើម្បីបើកការជួញដូរជូនអ្នក។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">broker</span> is a company or individual that acts as an intermediary between traders and the financial markets. They provide you with a trading platform, execute your buy/sell orders, and often offer tools for analysis. Brokers make money through spreads (the difference between bid and ask price) or commissions.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I opened an account with <strong>XM Broker</strong> because they offer low spreads on EUR/USD and allow me to start trading with just $10. The broker executes my orders within milliseconds."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានបើកគណនីជាមួយ <strong>ក្រុមហ៊ុន XM</strong> ពីព្រោះពួកគេផ្តល់ជូននូវ spread ទាបលើគូរូបិយប័ណ្ណ EUR/USD ហើយអនុញ្ញាតឱ្យខ្ញុំចាប់ផ្តើមជួញដូរដោយមានតែ $10។ ឈ្មួញកណ្តាលនេះបានប្រតិបត្តិការបញ្ជាទិញរបស់ខ្ញុំក្នុងរយៈពេលមិល្លីវិនាទី។
+                        </div>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">💡 Pro Tip</div>
+                        Always choose a broker regulated by reputable authorities like FCA (UK), ASIC (Australia), or CySEC (Cyprus). Avoid unregulated brokers — they may be scams!
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="spread">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Spread</div>
+                        <div class="entry-phonetic">/spred/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">គម្លាតតម្លៃ — ជាចំនួនភាពខុសគ្នារវាងតម្លៃទិញ (Bid) និងតម្លៃលក់ (Ask) របស់ទ្រព្យសកម្មមួយ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            The <span class="highlight">spread</span> is the difference between the bid price (what buyers are willing to pay) and the ask price (what sellers are asking for). It represents the cost of trading and is how most brokers make their money. A tighter (smaller) spread means lower trading costs.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "EUR/USD is quoted at <strong>1.0850 / 1.0852</strong>. The spread is 2 pips. This means when I buy, I enter at 1.0852, but if I immediately sell, I only get 1.0850 — the broker keeps the 2-pip difference as their fee."
+                        </div>
+                        <div class="example-khmer">
+                            គូរូបិយប័ណ្ណ EUR/USD មានតម្លៃ <strong>1.0850 / 1.0852</strong>។ គម្លាតតម្លៃ (spread) គឺ 2 pips។ នេះមានន័យថាពេលខ្ញុំទិញ ខ្ញុំចូលតម្លៃ 1.0852 ប៉ុន្តែបើខ្ញុំលក់ភ្លាមៗ ខ្ញុំទទួលបានតែ 1.0850 — ឈ្មួញកណ្តាលយកគម្លាត 2 pips នេះជាកម្រៃរបស់គេ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="pip">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Pip</div>
+                        <div class="entry-phonetic">/pɪp/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ពីប (ចំណុចក្នុងតម្លៃ) — ជាឯកតារង្វាស់តូចបំផុតនៃការផ្លាស់ប្តូរតម្លៃក្នុងទីផ្សារជួញដូរូបិយប័ណ្ណ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">pip</span> (Percentage in Point) is the smallest standard unit of price movement in forex. For most currency pairs, 1 pip = 0.0001 (the 4th decimal place). For JPY pairs, 1 pip = 0.01 (the 2nd decimal place). Some brokers use 5 decimal places, where the 5th digit is called a "pipette" or "fractional pip."
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "If EUR/USD moves from <strong>1.0850 to 1.0855</strong>, it has moved 5 pips. If I trade 1 standard lot (100,000 units), each pip is worth approximately $10, so a 5-pip move equals $50 profit or loss."
+                        </div>
+                        <div class="example-khmer">
+                            បើ EUR/USD ផ្លាស់ប្តូរពី <strong>1.0850 ទៅ 1.0855</strong> វាបានផ្លាស់ប្តូរ 5 pips។ បើខ្ញុំជួញដូរ 1 lot ស្តង់ដារ (100,000 ឯកតា) ពីបមួយមានតម្លៃប្រហាក់ប្រហែល $10 ដូច្នេះការផ្លាស់ប្តូរ 5 pips ស្មើនឹង $50 ចំណេញ ឬខាត។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="lot">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Lot Size</div>
+                        <div class="entry-phonetic">/lɑːt saɪz/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ទំហំ Lot / ទំហំការជួញដូរ — ជាឯកតារង្វាស់បរិមាណនៃការជួញដូរ ដែលកំណត់ថាតើអ្នកជួញដូរប៉ុន្មានឯកតា។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Lot size</span> determines the volume of your trade. In forex: <strong>Standard Lot</strong> = 100,000 units, <strong>Mini Lot</strong> = 10,000 units, <strong>Micro Lot</strong> = 1,000 units, <strong>Nano Lot</strong> = 100 units. The larger the lot size, the more each pip movement affects your profit/loss.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "With a $500 account, I should only trade <strong>0.05 lots (5 micro lots)</strong> to risk no more than 1% per trade. If I traded 1.0 standard lot, a 50-pip loss would wipe out my entire account!"
+                        </div>
+                        <div class="example-khmer">
+                            ជាមួយគណនី $500 ខ្ញុំគួរតែជួញដូរតែ <strong>0.05 lots (5 micro lots)</strong> ដើម្បីហានិភ័យមិនលើសពី 1% ក្នុងមួយការជួញដូរ។ បើខ្ញុំជួញដូរ 1.0 lot ស្តង់ដារ ការខាត 50 pips នឹងលុបគណនីខ្ញុំទាំងស្រុង!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="leverage">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Leverage</div>
+                        <div class="entry-phonetic">/ˈlev.ɚ.ɪdʒ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">អានុភាព / លំយោល — ជាការខ្ចីប្រាក់ពីឈ្មួញកណ្តាលដើម្បីធ្វើឱ្យការជួញដូររបស់អ្នកមានឥទ្ធិពលធំជាងទឹកប្រាក់ដើមរបស់អ្នក។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Leverage</span> allows you to control a large position with a small amount of capital. It's expressed as a ratio (e.g., 1:100 means with $1, you control $100). While leverage magnifies profits, it equally magnifies losses. It's often called a "double-edged sword."
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "With <strong>1:100 leverage</strong> and $1,000 in my account, I can open a position worth $100,000 (1 standard lot). If the trade goes 1% in my favor, I make $1,000 (100% return). But if it moves 1% against me, I lose my entire $1,000."
+                        </div>
+                        <div class="example-khmer">
+                            ជាមួយ <strong>អានុភាព 1:100</strong> និង $1,000 ក្នុងគណនីខ្ញុំ ខ្ញុំអាចបើកទីតាំងដែលមានតម្លៃ $100,000 (1 lot ស្តង់ដារ)។ បើការជួញដូរផ្លាស់ប្តូរ 1% តាមរយៈខ្ញុំ ខ្ញុំចំណេញ $1,000 (ត្រឡប់មកវិញ 100%)។ ប៉ុន្តែបើវាផ្លាស់ប្តូរ 1% ប្រឆាំងនឹងខ្ញុំ ខ្ញុំបាត់បង់ $1,000 ទាំងមូល។
+                        </div>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">⚠️ Warning</div>
+                        High leverage is the #1 reason beginner traders blow their accounts. Start with low leverage (1:10 or 1:20) until you master risk management.
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="margin">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Margin</div>
+                        <div class="entry-phonetic">/ˈmɑːr.dʒɪn/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ទឹកប្រាក់ធានា — ជាទឹកប្រាក់ដែលអ្នកត្រូវការដាក់ក្នុងគណនីដើម្បីបើក និងរក្សាទីតាំងការជួញដូរ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Margin</span> is the amount of money required in your account to open and maintain a leveraged position. It's essentially a "good faith deposit." <strong>Free Margin</strong> is money available to open new trades. <strong>Margin Level</strong> shows your account health as a percentage. If it drops too low, you get a margin call.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "To open 1 lot of EUR/USD at 1:100 leverage, I need <strong>$1,000 margin</strong>. If my account has $5,000, $1,000 is used as margin, and $4,000 remains as free margin for other trades. If my losses approach $4,000, I get a margin call."
+                        </div>
+                        <div class="example-khmer">
+                            ដើម្បីបើក 1 lot នៃ EUR/USD ជាមួយអានុភាព 1:100 ខ្ញុំត្រូវការ <strong>$1,000 ជាទឹកប្រាក់ធានា</strong>។ បើគណនីខ្ញុំមាន $5,000 នោះ $1,000 ត្រូវបានប្រើប្រាស់ជាទឹកប្រាក់ធានា ហើយ $4,000 នៅសល់ជាទឹកប្រាក់សេរីសម្រាប់ការជួញដូរផ្សេងទៀត។ បើការខាតរបស់ខ្ញុំជិត $4,000 ខ្ញុំនឹងទទួលបានការហៅទឹកប្រាក់ធានា (margin call)។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="bull-bear">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Bullish vs Bearish</div>
+                        <div class="entry-phonetic">/ˈbʊl.ɪʃ/ vs /ˈber.ɪʃ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ទីផ្សារឡើង (Bullish) និង ទីផ្សារធ្លាក់ (Bearish) — ជាពាក្យពិពណ៌នាអំពីទិសដៅនៃតម្លៃ។ Bullish = តម្លៃឡើង, Bearish = តម្លៃធ្លាក់។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Bullish</span> means you believe the price will go UP (like a bull thrusting its horns upward). <span class="highlight">Bearish</span> means you believe the price will go DOWN (like a bear swiping its paws downward). A "bull market" is a rising market; a "bear market" is a falling market.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "After seeing a strong support hold and a BOS to the upside, I became <strong>bullish</strong> on Gold and decided to buy. Conversely, when EUR/USD broke below a key demand zone with momentum, I turned <strong>bearish</strong> and looked for sell opportunities."
+                        </div>
+                        <div class="example-khmer">
+                            បន្ទាប់ពីឃើញ support ខ្លាំងរក្សាទុក និង BOS ឡើងលើ ខ្ញុំក្លាយជា <strong>bullish</strong> លើមាស ហើយសម្រេចចិត្តទិញ។ ផ្ទុយទៅវិញ នៅពេល EUR/USD បំបែកខាងក្រោមតំបន់តម្រូវការសំខាន់ជាមួយនឹងអឹមូមឹនថាំ ខ្ញុំប្តូរទៅជា <strong>bearish</strong> ហើយស្វែងរកឱកាសលក់។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 2: MARKET STRUCTURE -->
+        <div class="section-header" id="market">
+            <div class="section-number">02</div>
+            <h2>Market Structure</h2>
+            <div class="section-khmer">រចនាសម្ព័ន្ធទីផ្សារ</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="trend">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Trend</div>
+                        <div class="entry-phonetic">/trend/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ទិសដៅ / ការធ្លាក់ឡើងនៃតម្លៃ — ជាទិសដៅទូទៅដែលតម្លៃកំពុងផ្លាស់ប្តូរ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">trend</span> is the general direction in which the market is moving over a period of time. <strong>Uptrend</strong> = higher highs and higher lows. <strong>Downtrend</strong> = lower highs and lower lows. <strong>Sideways/Range</strong> = price oscillating between support and resistance without clear direction. "The trend is your friend" is a famous trading saying.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "On the daily chart, Gold has been in a clear <strong>uptrend</strong> for 3 months, making consistently higher highs at $2,050, $2,100, $2,150 and higher lows at $1,980, $2,020, $2,080. I only look for buy opportunities in this trend."
+                        </div>
+                        <div class="example-khmer">
+                            លើផ្ទាំងក្រាហ្វិកប្រចាំថ្ងៃ មាសបានស្ថិតនៅក្នុង <strong>ទិសដៅឡើង (uptrend)</strong> ច្បាស់លាស់អស់រយៈពេល 3 ខែ ធ្វើឱ្យមាន higher highs នៅ $2,050, $2,100, $2,150 និង higher lows នៅ $1,980, $2,020, $2,080។ ខ្ញុំតែងតែស្វែងរកឱកាសទិញតែប៉ុណ្ណោះក្នុងទិសដៅនេះ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="support">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Support & Resistance</div>
+                        <div class="entry-phonetic">/səˈpɔːrt/ & /rɪˈzɪs.təns/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">តំបន់គាំទ្រ (Support) និង តំបន់ប្រឆាំង (Resistance) — ជាកម្រិតតម្លៃដែលតម្លៃធ្លាក់ចុះមក (support) ឬឡើងទៅ (resistance) ហើយបង្វែរទិសដៅ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Support</span> is a price level where buying pressure is strong enough to prevent the price from falling further — like a "floor." <span class="highlight">Resistance</span> is a price level where selling pressure prevents the price from rising further — like a "ceiling." When broken, support often becomes resistance and vice versa (role reversal).
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "EUR/USD has bounced off the <strong>1.0800 support</strong> three times already. Each time it hits this level, buyers step in and push it back up. Meanwhile, <strong>1.0900 acts as resistance</strong> — every time price approaches this level, sellers emerge and drive it down."
+                        </div>
+                        <div class="example-khmer">
+                            EUR/USD បានលោតចេញពី <strong>តំបន់គាំទ្រ 1.0800</strong> រួចហើយ 3 ដង។ ជារៀងរាល់ដងដែលតម្លៃដល់កម្រិតនេះ អ្នកទិញចូលមក ហើយរុញវាឡើងវិញ។ នៅខណៈពេលដំណាលគ្នា <strong>1.0900 ដំណើរការជាតំបន់ប្រឆាំង</strong> — ជារៀងរាល់ដងដែលតម្លៃជិតកម្រិតនេះ អ្នកលក់លេចធ្លោចូលមក ហើយរុញវាចុះ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="hh-hl">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">HH, HL, LH, LL</div>
+                        <div class="entry-phonetic">Higher High, Higher Low, Lower High, Lower Low</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">
+                            HH = ចំណុចខ្ពស់ថ្មីខ្ពស់ជាងមុន<br>
+                            HL = ចំណុចទាបថ្មីខ្ពស់ជាងមុន<br>
+                            LH = ចំណុចខ្ពស់ថ្មីទាបជាងមុន<br>
+                            LL = ចំណុចទាបថ្មីទាបជាងមុន
+                        </div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            These are the building blocks of market structure:<br><br>
+                            <span class="highlight">HH (Higher High)</span>: A new peak that is higher than the previous peak — indicates buying strength.<br>
+                            <span class="highlight">HL (Higher Low)</span>: A new trough that is higher than the previous trough — indicates buyers are stepping in earlier.<br>
+                            <span class="highlight">LH (Lower High)</span>: A new peak that is lower than the previous peak — indicates selling pressure.<br>
+                            <span class="highlight">LL (Lower Low)</span>: A new trough that is lower than the previous trough — indicates selling strength.<br><br>
+                            HH + HL = <strong>Uptrend</strong> | LH + LL = <strong>Downtrend</strong>
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold made a high at $2,000, pulled back to $1,950 (HL), then rallied to $2,050 (HH), then pulled back to $2,000 (HL). This sequence of <strong>HH and HL</strong> confirms we are in a healthy uptrend. But if it makes $2,030 (LH) then $1,980 (LL), the trend may be reversing."
+                        </div>
+                        <div class="example-khmer">
+                            មាសបានធ្វើចំណុចខ្ពស់នៅ $2,000 ធ្លាក់ចុះមក $1,950 (HL) បន្ទាប់មកឡើងទៅ $2,050 (HH) បន្ទាប់មកធ្លាក់ចុះមក $2,000 (HL)។ លំដាប់នៃ <strong>HH និង HL</strong> នេះបញ្ជាក់ថាយើងស្ថិតនៅក្នុង uptrend ដែលមានសុខភាពល្អ។ ប៉ុន្តែបើវាធ្វើ $2,030 (LH) បន្ទាប់មក $1,980 (LL) ទិសដៅអាចកំពុងប្តូរទិស។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="eqh-eql">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">EQH & EQL</div>
+                        <div class="entry-phonetic">Equal Highs & Equal Lows</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">
+                            EQH = ចំណុចខ្ពស់ស្មើគ្នា<br>
+                            EQL = ចំណុចទាបស្មើគ្នា — ជាកម្រិតតម្លៃដែលតម្លៃបានប៉ះពីរដង ឬច្រើនដង ហើយបង្កើតតំបន់សំខាន់។
+                        </div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">EQH (Equal Highs)</span>: When price creates two or more peaks at approximately the same level. These are liquidity pools because stop losses of short sellers accumulate above them. Smart money often pushes price slightly above EQH to trigger those stops before reversing down.<br><br>
+                            <span class="highlight">EQL (Equal Lows)</span>: When price creates two or more troughs at approximately the same level. These attract buy-stop liquidity above them. Price may sweep below EQL to grab liquidity before reversing up.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "EUR/USD formed <strong>EQH at 1.0900</strong> — it hit this level on Monday and again on Wednesday. Many traders placed sell orders here with stop losses at 1.0910. On Thursday, price spiked to 1.0915, triggered all the stops (liquidity grab), then crashed down 80 pips. Classic EQH manipulation."
+                        </div>
+                        <div class="example-khmer">
+                            EUR/USD បានបង្កើត <strong>EQH នៅ 1.0900</strong> — វាបានប៉ះកម្រិតនេះនៅថ្ងៃចន្ទ ហើយម្តងទៀតនៅថ្ងៃពុធ។ ពាក់កណ្តាលអ្នកជួញដូរបានដាក់បញ្ជាលក់នៅទីនេះជាមួយនឹង stop losses នៅ 1.0910។ នៅថ្ងៃព្រហស្បតិ៍ តម្លៃបានឡើងទៅ 1.0915 បានធ្វើឱ្យ stop losses ទាំងអស់ធ្វើការ (liquidity grab) បន្ទាប់មកធ្លាក់ចុះ 80 pips។ នេះជាការបង្វិលប្រាក់ (manipulation) ប្រភេទ EQH ដ៏ពិតប្រាកដ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="liquidity">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Liquidity</div>
+                        <div class="entry-phonetic">/lɪˈkwɪd.ə.t̬i/</div>
+                    </div>
+                    <span class="entry-badge">Advanced</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">សាច់ប្រាក់ហូរ / លទ្ធភាពលក់បាន — ជាកម្រិតតម្លៃដែលមានបញ្ជាទិញ/លក់ច្រើន ដែល "ធនាគារធំ" ប្រើប្រាស់ដើម្បីបញ្ចូលឬដកប្រាក់ចេញ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            In trading, <span class="highlight">liquidity</span> refers to pools of orders (stop losses, pending orders) sitting at key levels. Big institutions ("smart money") need liquidity to fill their large orders without moving the market against themselves. They often manipulate price to trigger these orders, creating the liquidity they need. Common liquidity pools: equal highs/lows, previous day high/low, swing points, and round numbers.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "The previous day's high at 1.0950 was obvious <strong>liquidity</strong> — every retail trader could see it. Smart money pushed price to 1.0955, swept all the buy stops, then reversed sharply. They needed those buy-stop orders to sell into — that's how they exit large positions without crashing the price."
+                        </div>
+                        <div class="example-khmer">
+                            ចំណុចខ្ពស់ប្រចាំថ្ងៃមុននៅ 1.0950 គឺជា <strong>សាច់ប្រាក់ហូរ (liquidity)</strong> ដែលច្បាស់លាស់ — អ្នកជួញដូររាយរាល់គ្នាអាចមើលឃើញវា។ ប្រាក់ឆ្លាត (smart money) បានរុញតម្លៃទៅ 1.0955 ដើម្បីលុប buy stops ទាំងអស់ បន្ទាប់មកបង្វែរយ៉ាងខ្លាំង។ ពួកគេត្រូវការបញ្ជាទិញ buy-stop ទាំងនោះដើម្បីលក់ចូល — នោះជាវិធីដែលពួកគេចាកចេញពីទីតាំងធំដោយមិនធ្វើឱ្យតម្លៃធ្លាក់ចុះ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 3: PRICE ACTION TERMS -->
+        <div class="section-header" id="priceaction">
+            <div class="section-number">03</div>
+            <h2>Price Action Terms</h2>
+            <div class="section-khmer">ពាក្យសម្ដីអំពីចលនាតម្លៃ</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="bos">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">BOS</div>
+                        <div class="entry-phonetic">Break of Structure</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការបំបែករចនាសម្ព័ន្ធ — ជាពេលដែលតម្លៃបំបែកចំណុចខ្ពស់មុន (នៅក្នុង uptrend) ឬចំណុចទាបមុន (នៅក្នុង downtrend) ដែលបញ្ជាក់ថាទិសដៅនៅតែបន្ត។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">BOS (Break of Structure)</span> occurs when price breaks above the previous high in an uptrend, or below the previous low in a downtrend. It confirms that the current trend is continuing. BOS is a signal that you can look for entries in the direction of the trend. It's different from CHoCH — BOS continues the trend, CHoCH changes it.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "In the EUR/USD uptrend, price made a high at 1.0850, pulled back to 1.0820, then rallied and broke above 1.0850 to reach 1.0870. This <strong>BOS</strong> confirmed the uptrend is still intact. I waited for a pullback to 1.0850 (now support) and entered a buy trade."
+                        </div>
+                        <div class="example-khmer">
+                            នៅក្នុង uptrend របស់ EUR/USD តម្លៃបានធ្វើចំណុចខ្ពស់នៅ 1.0850 ធ្លាក់ចុះមក 1.0820 បន្ទាប់មកឡើងវិញ ហើយបំបែកលើ 1.0850 ដើម្បីទៅដល់ 1.0870។ <strong>BOS</strong> នេះបានបញ្ជាក់ថា uptrend នៅតែមានស្ថេរភាព។ ខ្ញុំបានរង់ចាំការធ្លាក់ចុះមក 1.0850 (ឥឡូវជា support) ហើយបញ្ចូលការជួញដូរទិញ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="choch">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">CHoCH</div>
+                        <div class="entry-phonetic">Change of Character</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការផ្លាស់ប្តូរលក្ខណៈ / ការប្តូរចរិត — ជាពេលដែលតម្លៃបំបែកចំណុចទាបមុន (នៅក្នុង uptrend) ឬចំណុចខ្ពស់មុន (នៅក្នុង downtrend) ដែលបញ្ជាក់ថាទិសដៅកំពុងប្តូរ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">CHoCH (Change of Character)</span> signals a potential trend reversal. In an uptrend, CHoCH happens when price breaks below the previous higher low (creating a lower low). In a downtrend, it happens when price breaks above the previous lower high (creating a higher high). This is your first warning that smart money may be shifting direction.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold was in an uptrend with higher lows at $1,980 and $2,020. But then price dropped and broke below $2,020, making a new low at $2,000. This <strong>CHoCH</strong> told me the uptrend might be over. I closed my buy positions and started looking for sell setups."
+                        </div>
+                        <div class="example-khmer">
+                            មាសស្ថិតនៅក្នុង uptrend ជាមួយ higher lows នៅ $1,980 និង $2,020។ ប៉ុន្តែបន្ទាប់មកតម្លៃធ្លាក់ចុះ ហើយបំបែកខាងក្រោម $2,020 ធ្វើឱ្យមានចំណុចទាបថ្មីនៅ $2,000។ <strong>CHoCH</strong> នេះបានប្រាប់ខ្ញុំថា uptrend អាចបានបញ្ចប់ហើយ។ ខ្ញុំបានបិទទីតាំងទិញរបស់ខ្ញុំ ហើយចាប់ផ្តើមស្វែងរក setup លក់។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="swing">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Swing High / Swing Low</div>
+                        <div class="entry-phonetic">/swɪŋ haɪ/ /swɪŋ loʊ/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ចំណុចខ្ពស់ធំ (Swing High) និង ចំណុចទាបធំ (Swing Low) — ជាចំណុចកំពូល ឬជម្រៅដែលតម្លៃបានបង្វែរទិសដៅ ហើយបង្កើតជាផ្នែកនៃរចនាសម្ព័ន្ធ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Swing High</span> is a peak where price rises to a certain level and then reverses downward. A <span class="highlight">Swing Low</span> is a trough where price falls to a certain level and then reverses upward. These points define the structure of the market and are used to draw trendlines, identify support/resistance, and spot BOS/CHoCH signals.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I marked the <strong>swing high</strong> at 1.0900 and the <strong>swing low</strong> at 1.0800 on my chart. The trendline connecting these swing points showed a clear uptrend channel. When price broke below the swing low, it was a strong bearish signal."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានសម្គាល់ <strong>swing high</strong> នៅ 1.0900 និង <strong>swing low</strong> នៅ 1.0800 លើក្រាហ្វិករបស់ខ្ញុំ។ បន្ទាត់ទិសដៅដែលភ្ជាប់ចំណុច swing ទាំងនេះបានបង្ហាញ channel uptrend ច្បាស់លាស់។ ពេលតម្លៃបំបែកខាងក្រោម swing low វាជាសញ្ញា bearish ខ្លាំង។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="impulse">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Impulse vs Correction</div>
+                        <div class="entry-phonetic">/ˈɪm.pʌls/ vs /kəˈrek.ʃən/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ចលនាធំ (Impulse) និង ចលនាត្រឡប់ (Correction) — Impulse ជាចលនាតម្លៃធំតាមទិសដៅចម្បង ហើយ Correction ជាការធ្លាក់ចុះតិចតួចប្រឆាំងនឹងទិសដៅចម្បង។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            An <span class="highlight">impulse</span> (or impulsive move) is a strong price movement in the direction of the main trend, usually with large candles and high volume. A <span class="highlight">correction</span> (or pullback/retacement) is a smaller move against the trend where price temporarily reverses before continuing. In a healthy trend, impulses are larger than corrections.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold rallied 100 pips in 2 hours — that's a strong <strong>impulse</strong> move. Then it pulled back 30 pips over the next hour — that's the <strong>correction</strong>. I wait for corrections to end before entering in the direction of the impulse, as that's where the best risk-to-reward setups form."
+                        </div>
+                        <div class="example-khmer">
+                            មាសឡើង 100 pips ក្នុងពេល 2 ម៉ោង — នោះជាចលនា <strong>impulse</strong> ខ្លាំង។ បន្ទាប់មកវាធ្លាក់ចុះ 30 pips ក្នុងពេល 1 ម៉ោងបន្ទាប់ — នោះជា <strong>correction</strong>។ ខ្ញុំរង់ចាំឱ្យ correction បញ្ចប់មុនពេលបញ្ចូលតាមទិសដៅនៃ impulse ពីព្រោះនោះជាកន្លែងដែល setup risk-to-reward ល្អបំផុតបង្កើតឡើង។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="consolidation">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Consolidation / Range</div>
+                        <div class="entry-phonetic">/kənˌsɑː.lɪˈdeɪ.ʃən/ /reɪndʒ/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការប្រមូលផ្តុំ / តំបន់ — ជាពេលដែលតម្លៃធ្វើចលនាឡើងធ្លាក់នៅក្នុងជួរតម្លៃមួយដោយគ្មានទិសដៅច្បាស់លាស់។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Consolidation</span> (also called ranging, sideways movement, or accumulation/distribution) occurs when price moves back and forth between a support level and a resistance level without establishing a clear trend. It's a period of indecision where buyers and sellers are balanced. Breakouts from consolidation often lead to strong trending moves.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "EUR/USD has been in <strong>consolidation</strong> between 1.0800 and 1.0900 for two weeks. Every time it hits 1.0800, it bounces up; every time it hits 1.0900, it falls back. I'm waiting for a breakout above 1.0900 or below 1.0800 to enter a trade — trading inside the range is too risky for me."
+                        </div>
+                        <div class="example-khmer">
+                            EUR/USD បានស្ថិតនៅក្នុង <strong>consolidation</strong> រវាង 1.0800 និង 1.0900 អស់រយៈពេល 2 សប្តាហ៍។ ជារៀងរាល់ដងដែលវាប៉ះ 1.0800 វាលោតឡើង ជារៀងរាល់ដងដែលវាប៉ះ 1.0900 វាធ្លាក់ចុះវិញ។ ខ្ញុំកំពុងរង់ចាំ breakout លើ 1.0900 ឬខាងក្រោម 1.0800 ដើម្បីបញ្ចូលការជួញដូរ — ការជួញដូរនៅក្នុង range មានហានិភ័យច្រើនពេកសម្រាប់ខ្ញុំ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 4: SMC & ICT CONCEPTS -->
+        <div class="section-header" id="smc">
+            <div class="section-number">04</div>
+            <h2>SMC & ICT Concepts</h2>
+            <div class="section-khmer">គោលគំនិត SMC និង ICT</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="smc">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">SMC</div>
+                        <div class="entry-phonetic">Smart Money Concepts</div>
+                    </div>
+                    <span class="entry-badge">Advanced</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">គោលគំនិតប្រាក់ឆ្លាត — ជាវិធីវិភាគទីផ្សារដែលព្យាយាមតាមដានចលនារបស់ "ប្រាក់ឆ្លាត" (ធនាគារធំ និងគ្រឹះស្ថានហិរញ្ញវត្ថុ) ជំនួសឱ្យការប្រើសូចនាករធម្មតា។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">SMC (Smart Money Concepts)</span> is a trading methodology that focuses on understanding how institutional traders (banks, hedge funds, large financial institutions) move the markets. Instead of using traditional indicators, SMC traders analyze liquidity, order blocks, fair value gaps, and market structure shifts to predict where "smart money" is likely to enter or exit. The goal is to trade alongside institutions rather than against them.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Instead of using moving averages, I switched to <strong>SMC</strong> trading. Now I look for where banks are likely to place their orders — at previous highs/lows (liquidity), in fair value gaps, and at order blocks. My win rate improved because I'm no longer fighting against institutional money."
+                        </div>
+                        <div class="example-khmer">
+                            ជំនួសឱ្យការប្រើ moving averages ខ្ញុំបានប្តូរមកជួញដូរ <strong>SMC</strong>។ ឥឡូវនេះខ្ញុំស្វែងរកកន្លែងដែលធនាគារប្រហែលជាដាក់បញ្ជាទិញរបស់ពួកគេ — នៅចំណុចខ្ពស់/ទាបមុន (liquidity) នៅក្នុង fair value gaps និងនៅ order blocks។ អត្រាឈ្នះរបស់ខ្ញុំបានកើនឡើងពីព្រោះខ្ញុំលែងប្រយុទ្ធប្រឆាំងនឹងប្រាក់របស់គ្រឹះស្ថានទៀតហើយ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="ict">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">ICT</div>
+                        <div class="entry-phonetic">Inner Circle Trader</div>
+                    </div>
+                    <span class="entry-badge">Advanced</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">Inner Circle Trader — ជាវិធីជួញដូរដែលបង្កើតឡើងដោយ Michael J. Huddleston ដែលបង្រៀនអំពីរបៀបដែលធនាគារធំធ្វើការ និងរបៀបតាមដានពួកគេ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">ICT (Inner Circle Trader)</span> refers to a trading methodology and educational system created by Michael J. Huddleston. It teaches traders to understand institutional order flow, market maker manipulation, and algorithmic price delivery. ICT concepts include kill zones (specific trading sessions), order blocks, fair value gaps, breaker blocks, mitigation blocks, and optimal trade entry. ICT is essentially the foundation of modern SMC trading.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I follow <strong>ICT concepts</strong> to trade the New York kill zone (8:30-11:30 AM EST). During this time, institutions are most active. I look for price to sweep Asian session highs/lows (liquidity), then reverse into an order block for my entry. This approach has a 70% win rate for me."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំតាមដាន <strong>គោលគំនិត ICT</strong> ដើម្បីជួញដូរនៅក្នុង kill zone ញូវយ៉ក (8:30-11:30 AM EST)។ ក្នុងពេលនេះ គ្រឹះស្ថានមានសកម្មភាពខ្លាំងបំផុត។ ខ្ញុំស្វែងរកតម្លៃដែលលុបចំណុចខ្ពស់/ទាបនៃសម័យកាលអាស៊ី (liquidity) បន្ទាប់មកបង្វែរចូលទៅកាន់ order block សម្រាប់ការចូលរបស់ខ្ញុំ។ វិធីសាស្រ្តនេះមានអត្រាឈ្នះ 70% សម្រាប់ខ្ញុំ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="supply">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Supply Zone</div>
+                        <div class="entry-phonetic">/səˈplaɪ zoʊn/</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">តំបន់ផ្គត់ផ្គង់ — ជាតំបន់តម្លៃដែលមានការលក់ច្រើន ធ្វើឱ្យតម្លៃធ្លាក់ចុះ។ នៅក្នុង SMC វាត្រូវបានគេហៅថា Order Block ដែលមានលក្ខណៈ bearish។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">supply zone</span> is a price area where selling pressure exceeds buying pressure, causing price to fall. In traditional price action, it's similar to resistance. In SMC, supply zones often correspond to bearish order blocks — areas where institutions placed large sell orders. When price returns to a supply zone, it's expected to reverse downward again.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold reached the <strong>supply zone</strong> at $2,100 — this was the last bearish order block before the big drop. I placed a sell limit order there with my stop loss above the zone. When price returned to this zone, it rejected sharply and fell 150 pips, giving me a 1:3 risk-to-reward trade."
+                        </div>
+                        <div class="example-khmer">
+                            មាសបានឈានដល់ <strong>តំបន់ផ្គត់ផ្គង់ (supply zone)</strong> នៅ $2,100 — នេះជា bearish order block ចុងក្រោយមុនពេលធ្លាក់ចុះធំ។ ខ្ញុំបានដាក់បញ្ជា sell limit នៅទីនោះជាមួយ stop loss លើតំបន់នោះ។ ពេលតម្លៃត្រឡប់មកតំបន់នេះវីញ វាបានបដិសេធយ៉ាងខ្លាំង ហើយធ្លាក់ចុះ 150 pips ធ្វើឱ្យខ្ញុំបានការជួញដូរ risk-to-reward 1:3។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="demand">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Demand Zone</div>
+                        <div class="entry-phonetic">/dɪˈmænd zoʊn/</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">តំបន់តម្រូវការ — ជាតំបន់តម្លៃដែលមានការទិញច្រើន ធ្វើឱ្យតម្លៃឡើងវិញ។ នៅក្នុង SMC វាត្រូវបានគេហៅថា Order Block ដែលមានលក្ខណៈ bullish។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">demand zone</span> is a price area where buying pressure exceeds selling pressure, causing price to rise. In traditional trading, it's similar to support. In SMC, demand zones correspond to bullish order blocks — areas where institutions accumulated large buy positions. When price returns to a demand zone, it's expected to bounce upward.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "After a strong bullish impulse, EUR/USD pulled back to the <strong>demand zone</strong> at 1.0820 — the last bullish candle before the breakout. I entered a buy limit here. Price touched the zone, wicked down slightly, then shot up 80 pips. This was institutional buying defending their position."
+                        </div>
+                        <div class="example-khmer">
+                            បន្ទាប់ពី impulse bullish ខ្លាំង EUR/USD បានធ្លាក់ចុះមក <strong>តំបន់តម្រូវការ (demand zone)</strong> នៅ 1.0820 — ទៀន bullish ចុងក្រោយមុនពេល breakout។ ខ្ញុំបានបញ្ចូល buy limit នៅទីនេះ។ តម្លៃបានប៉ះតំបន់នោះ ធ្លាក់ចុះបន្តិច បន្ទាប់មកឡើង 80 pips។ នេះជាការទិញរបស់គ្រឹះស្ថានការពារទីតាំងរបស់ពួកគេ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="orderblock">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Order Block (OB)</div>
+                        <div class="entry-phonetic">/ˈɔːr.dɚ blɑːk/</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ប្លុកបញ្ជា — ជាទៀនចុងក្រោយមុនពេលចលនាតម្លៃធំ (impulse) ដែលបង្ហាញថាគ្រឹះស្ថានធំបានដាក់បញ្ជាទិញធំនៅទីនោះ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            An <span class="highlight">Order Block</span> is the last opposing candle before a strong impulsive move. A <strong>Bullish Order Block</strong> is the last bearish candle before a strong upward move (institutions bought here). A <strong>Bearish Order Block</strong> is the last bullish candle before a strong downward move (institutions sold here). When price returns to an order block, it often reverses because institutions defend their original entry price.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Before Gold surged from $2,000 to $2,050, there was a red bearish candle at $2,002. This is the <strong>bullish order block</strong> — the last selling before institutions pushed price up. Two days later, price pulled back to $2,002, tested the order block, and bounced perfectly. I entered my buy trade there."
+                        </div>
+                        <div class="example-khmer">
+                            មុនពេលមាសឡើងខ្លាំងពី $2,000 ទៅ $2,050 មានទៀនក្រហម bearish នៅ $2,002។ នេះជា <strong>bullish order block</strong> — ការលក់ចុងក្រោយមុនពេលគ្រឹះស្ថានរុញតម្លៃឡើង។ 2 ថ្ងៃក្រោយមក តម្លៃបានធ្លាក់ចុះមក $2,002 សាកល្បង order block ហើយលោតបានល្អ។ ខ្ញុំបានបញ្ចូលការជួញដូរទិញនៅទីនោះ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="fvg">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">FVG</div>
+                        <div class="entry-phonetic">Fair Value Gap</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">គម្លាតតម្លៃសមធម៌ — ជាគម្លាតតម្លៃដែលបង្កើតឡើងពីព្រោះចលនាតម្លៃធំពេក ដែលតម្លៃត្រូវត្រឡប់មកបំពេញវិញ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Fair Value Gap (FVG)</span> is an imbalance in price created when one candle's wick doesn't overlap with the previous candle's wick, leaving a "gap." It represents an area where price moved too fast and didn't allow for fair value exchange. Price often returns to fill FVGs before continuing in the original direction. FVGs act as magnets for price.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "After NFP news, EUR/USD gapped up from 1.0850 to 1.0870, creating a <strong>FVG between 1.0852 and 1.0868</strong>. I knew price would likely return to fill this gap. I placed a buy limit at 1.0860 (middle of the FVG). Sure enough, price came back, filled the gap, and then continued up to 1.0900."
+                        </div>
+                        <div class="example-khmer">
+                            បន្ទាប់ពីព័ត៌មាន NFP ចេញ EUR/USD បាន gap ឡើងពី 1.0850 ទៅ 1.0870 បង្កើត <strong>FVG រវាង 1.0852 និង 1.0868</strong>។ ខ្ញុំដឹងថាតម្លៃប្រហែលជាត្រឡប់មកបំពេញ gap នេះ។ ខ្ញុំបានដាក់ buy limit នៅ 1.0860 (កណ្តាលនៃ FVG)។ ពិតជាដូច្នេះមែន តម្លៃបានត្រឡប់មក បំពេញ gap បន្ទាប់មកបន្តឡើងទៅ 1.0900។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="breaker">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Breaker Block</div>
+                        <div class="entry-phonetic">/ˈbreɪ.kɚ blɑːk/</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ប្លុកបំបែក — ជា order block ដែលត្រូវបានបំបែកដោយតម្លៃ ហើយប្តូរតួនាទីពី support ទៅ resistance ឬផ្ទុយមកវិញ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Breaker Block</span> forms when price breaks through an order block in the opposite direction, effectively "breaking" that block's original purpose. A bullish order block that gets broken below becomes a bearish breaker block (now resistance). A bearish order block that gets broken above becomes a bullish breaker block (now support). These are powerful reversal zones.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "The bullish order block at 1.0800 was broken when EUR/USD crashed through it. Now this same level acts as a <strong>breaker block</strong> (resistance). When price rallied back to 1.0800, it got rejected — the broken support became new resistance. I entered a sell trade there."
+                        </div>
+                        <div class="example-khmer">
+                            bullish order block នៅ 1.0800 ត្រូវបានបំបែកនៅពេល EUR/USD ធ្លាក់ឆ្លងកាត់វា។ ឥឡូវកម្រិតតម្លៃដដែលនេះដំណើរការជា <strong>breaker block</strong> (resistance)។ ពេលតម្លៃឡើងវិញទៅ 1.0800 វាបានបដិសេធ — support ដែលបានបំបែកបានក្លាយជា resistance ថ្មី។ ខ្ញុំបានបញ្ចូលការជួញដូរលក់នៅទីនោះ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="mitigation">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Mitigation Block</div>
+                        <div class="entry-phonetic">/ˌmɪt̬.ɪˈɡeɪ.ʃən blɑːk/</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ប្លុកកាត់បន្ថយ — ជា order block ដែលត្រូវបានបំបែកបន្តិចបន្តួច ហើយតម្លៃត្រឡប់មកសាកល្បងវាម្តងទៀត។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Mitigation Block</span> is similar to a breaker block but forms when price only partially breaks an order block before reversing. It represents an area where institutions tried to push price through a level but failed, leaving behind a zone where they will likely return to "mitigate" their losses or complete their orders. It's a weaker but still valid reversal zone.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Price broke slightly below the bullish order block at 1.0850, wicking to 1.0847, then reversed sharply up. This created a <strong>mitigation block</strong> at 1.0850. When price later pulled back to this area, it found support again — institutions were defending their partially filled orders."
+                        </div>
+                        <div class="example-khmer">
+                            តម្លៃបានបំបែកបន្តិចខាងក្រោម bullish order block នៅ 1.0850 ធ្លាក់ទៅ 1.0847 បន្ទាប់មកបង្វែរឡើងវិញយ៉ាងខ្លាំង។ នេះបានបង្កើត <strong>mitigation block</strong> នៅ 1.0850។ ពេលតម្លៃធ្លាក់ចុះមកតំបន់នេះនៅពេលក្រោយ វារកឃើញ support ម្តងទៀត — គ្រឹះស្ថានកំពុងការពារបញ្ជាទិញដែលបំពេញដោយផ្នែករបស់ពួកគេ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="killzone">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Kill Zone</div>
+                        <div class="entry-phonetic">/kɪl zoʊn/</div>
+                    </div>
+                    <span class="entry-badge">ICT</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">តំបន់សម្លាប់ — ជាពេលវេលាជួញដូរដែលធនាគារធំមានសកម្មភាពខ្លាំងបំផុត (ជាធម្មតា 8:30-11:30 AM និង 1:00-4:00 PM EST)។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Kill Zone</span> in ICT terminology refers to specific time windows during the trading day when institutional activity is highest and most predictable. The main kill zones are: <strong>Asian Range</strong> (creates liquidity), <strong>London Open</strong> (3:00-5:00 AM EST), <strong>New York Open</strong> (8:30-11:30 AM EST), and <strong>London Close</strong> (11:00 AM-12:00 PM EST). During kill zones, price often sweeps liquidity and reverses into order blocks.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I only trade during the <strong>New York kill zone</strong> (8:30-11:30 AM EST). At 8:30, price often sweeps the Asian session highs or lows (liquidity), then reverses into a 1-hour order block. This is when institutions are most active, and the moves are cleanest."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំជួញដូរតែក្នុង <strong>kill zone ញូវយ៉ក</strong> (8:30-11:30 AM EST) ប៉ុណ្ណោះ។ នៅ 8:30 តម្លៃប្រហែលជាលុបចំណុចខ្ពស់ ឬទាបនៃសម័យកាលអាស៊ី (liquidity) បន្ទាប់មកបង្វែរចូលទៅ 1-hour order block។ នេះជាពេលដែលគ្រឹះស្ថានមានសកម្មភាពខ្លាំងបំផុត ហើយចលនាតម្លៃស្អាតបំផុត។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 5: TECHNICAL INDICATORS -->
+        <div class="section-header" id="indicators">
+            <div class="section-number">05</div>
+            <h2>Technical Indicators</h2>
+            <div class="section-khmer">សូចនាករបច្ចេកទេស</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="indicator">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Indicator</div>
+                        <div class="entry-phonetic">/ˈɪn.dɪ.keɪ.t̬ɚ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">សូចនាករ / ឧបករណ៍វិភាគ — ជាឧបករណ៍គណិតវិទ្យាដែលប្រើប្រាស់លើក្រាហ្វិកដើម្បីជួយវិភាគទីផ្សារ និងបង្ហាញសញ្ញាទិញ/លក់។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            An <span class="highlight">indicator</span> is a mathematical calculation based on price, volume, or open interest data that helps traders analyze market conditions and identify trading opportunities. Indicators are divided into two main types: <strong>Leading Indicators</strong> (try to predict future price movements, e.g., RSI, Stochastic) and <strong>Lagging Indicators</strong> (confirm trends after they start, e.g., Moving Averages, MACD). SMC traders generally avoid indicators and focus on pure price action.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I use three <strong>indicators</strong> on my chart: the 50 EMA to identify trend direction, RSI to spot overbought/oversold conditions, and MACD to confirm momentum. However, I never take a trade based solely on indicators — I always wait for price action confirmation at key levels."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំប្រើ <strong>សូចនាករ</strong> បីលើក្រាហ្វិករបស់ខ្ញុំ 50 EMA ដើម្បីកំណត់ទិសដៅ trend RSI ដើម្បីស្វែងរកលក្ខខណ្ឌ overbought/oversold និង MACD ដើម្បីបញ្ជាក់ momentum។ ទោះយ៉ាងណា ខ្ញុំមិនដែលធ្វើការជួញដូរផ្អែកលើសូចនាក្រតែមួយគត់ទេ — ខ្ញុំតែងតែរង់ចាំការបញ្ជាក់ពីចលនាតម្លៃនៅកម្រិតសំខាន់ៗ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="ma">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Moving Average (MA / EMA / SMA)</div>
+                        <div class="entry-phonetic">/ˈmuː.vɪŋ ˈæv.ɚ.ɪdʒ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">មធ្យមភាគចលនា — ជាបន្ទាត់ដែលគណនាតម្លៃមធ្យមក្នុងរយៈពេលកំណត់ ដើម្បីបង្ហាញទិសដៅតម្លៃ។ EMA = មធ្យមភាគចលនាសង្ខេប SMA = មធ្យមភាគចលនាធម្មតា។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Moving Average</span> smooths out price data to show the trend direction. <strong>SMA (Simple Moving Average)</strong> gives equal weight to all prices in the period. <strong>EMA (Exponential Moving Average)</strong> gives more weight to recent prices, making it more responsive. Common periods: 20 (short-term), 50 (medium-term), 100, 200 (long-term). Price above MA = bullish; below = bearish. Golden Cross (50 MA crosses above 200 MA) = bullish signal. Death Cross = bearish signal.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold is trading above the <strong>50 EMA</strong> on the daily chart, which slopes upward — this confirms the uptrend. When price pulled back to the 50 EMA, it bounced perfectly. I use the 200 EMA as my "line in the sand" — if price breaks below it on the daily, I stop looking for buys."
+                        </div>
+                        <div class="example-khmer">
+                            មាសកំពុងជួញដូរលើ <strong>50 EMA</strong> លើផ្ទាំងក្រាហ្វិកប្រចាំថ្ងៃ ដែលមានទម្ងន់ឡើង — នេះបញ្ជាក់ uptrend។ ពេលតម្លៃធ្លាក់ចុះមក 50 EMA វាបានលោតបានល្អ។ ខ្ញុំប្រើ 200 EMA ជា "line in the sand" — បើតម្លៃបំបែកខាងក្រោមវានៅលើ daily ខ្ញុំបញ្ឈប់ការស្វែងរកការទិញ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="rsi">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">RSI</div>
+                        <div class="entry-phonetic">Relative Strength Index</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">សូចនាករកម្លាំងទំនាក់ទំនង — ជាសូចនាករដែលវាស់ថាតើតម្លៃទិញឬលក់ច្រើនពេកឬអត់ (0-100)។ លើស 70 = overbought ក្រោម 30 = oversold។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">RSI (Relative Strength Index)</span> is a momentum oscillator that measures the speed and change of price movements on a scale of 0 to 100. <strong>Above 70</strong> = overbought (potential sell). <strong>Below 30</strong> = oversold (potential buy). In strong trends, RSI can stay overbought/oversold for extended periods. <strong>Divergence</strong> (price makes higher high but RSI makes lower high) is a powerful reversal signal.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "EUR/USD made a new high at 1.0950, but the <strong>RSI</strong> showed a lower high at 72 compared to 78 previously. This <strong>bearish divergence</strong> warned me that momentum was weakening. I didn't chase the breakout and instead waited for a reversal — price dropped 120 pips the next day."
+                        </div>
+                        <div class="example-khmer">
+                            EUR/USD បានធ្វើចំណុចខ្ពស់ថ្មីនៅ 1.0950 ប៉ុន្តែ <strong>RSI</strong> បានបង្ហាញ lower high នៅ 72 បើប្រៀបធៀបនឹង 78 ពីមុន។ <strong>bearish divergence</strong> នេះបានព្រមានខ្ញុំថា momentum កំពុងខ្សោយ។ ខ្ញុំមិនបានតាមពីក្រោយ breakout ទេ ជំនួសមកវិញខ្ញុំបានរង់ចាំការបង្វែរ — តម្លៃធ្លាក់ចុះ 120 pips ថ្ងៃបន្ទាប់។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="macd">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">MACD</div>
+                        <div class="entry-phonetic">Moving Average Convergence Divergence</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">សូចនាករការបង្រួម និងបំបែកមធ្យមភាគចលនា — ជាសូចនាករដែលបង្ហាញ momentum តាមរយៈការប្រៀបធៀប EMA 12 ថ្ងៃ និង EMA 26 ថ្ងៃ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">MACD</span> shows the relationship between two moving averages of price. It consists of: <strong>MACD Line</strong> (12 EMA minus 26 EMA), <strong>Signal Line</strong> (9 EMA of MACD line), and <strong>Histogram</strong> (difference between MACD and Signal). When MACD crosses above Signal = bullish. Below = bearish. Histogram expanding = momentum increasing. Contracting = momentum decreasing. MACD is a lagging indicator best used for confirmation, not entry timing.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "The <strong>MACD histogram</strong> on Gold's daily chart was getting smaller even as price made new highs — this showed weakening momentum. When the MACD line crossed below the signal line, it confirmed the bearish reversal. I used this as my final confirmation to enter short."
+                        </div>
+                        <div class="example-khmer">
+                            <strong>MACD histogram</strong> លើផ្ទាំងក្រាហ្វិកប្រចាំថ្ងៃរបស់មាសកំពុងតូចឡើងទៅៗ ទោះបីជាតម្លៃធ្វើចំណុចខ្ពស់ថ្មីក៏ដោយ — នេះបង្ហាញថា momentum កំពុងខ្សោយ។ ពេល MACD line ឆ្លងក្រោម signal line វាបានបញ្ជាក់ការបង្វែរ bearish។ ខ្ញុំប្រើវាជាការបញ្ជាក់ចុងក្រោយរបស់ខ្ញុំដើម្បីបញ្ចូល short។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="fibonacci">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Fibonacci Retracement</div>
+                        <div class="entry-phonetic">/ˌfɪb.əˈnɑː.tʃi rɪˈtræs.mənt/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការធ្លាក់ចុះតាម Fibonacci — ជាឧបករណ៍គណិតវិទ្យាដែលប្រើប្រាស់កម្រិត 23.6%, 38.2%, 50%, 61.8% និង 78.6% ដើម្បីរកកន្លែងត្រឡប់ (pullback)។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Fibonacci Retracement</span> is a tool based on the Fibonacci sequence (0, 1, 1, 2, 3, 5, 8, 13...) that identifies potential support/resistance levels during pullbacks. The key levels are: <strong>23.6%</strong> (shallow pullback), <strong>38.2%</strong> (moderate), <strong>50%</strong> (halfway), <strong>61.8%</strong> ("golden ratio" — deepest healthy pullback), and <strong>78.6%</strong> (deep, often reversal zone). Traders draw Fib from swing low to swing high (uptrend) or high to low (downtrend).
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold rallied from $2,000 to $2,100. I drew a <strong>Fibonacci retracement</strong> from the swing low to swing high. Price pulled back and found perfect support at the <strong>61.8% level ($2,038)</strong> — this is the "golden ratio" where institutions often add to positions. I entered my buy trade there with a tight stop below $2,030."
+                        </div>
+                        <div class="example-khmer">
+                            មាសឡើងពី $2,000 ទៅ $2,100។ ខ្ញុំបានគូរ <strong>Fibonacci retracement</strong> ពី swing low ទៅ swing high។ តម្លៃបានធ្លាក់ចុះ ហើយរកឃើញ support ដ៏ល្អនៅ <strong>កម្រិត 61.8% ($2,038)</strong> — នេះជា "golden ratio" ដែលគ្រឹះស្ថានប្រហែលជាបន្ថែមទីតាំង។ ខ្ញុំបានបញ្ចូលការជួញដូរទិញនៅទីនោះជាមួយ stop តឹងខាងក្រោម $2,030។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="atr">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">ATR</div>
+                        <div class="entry-phonetic">Average True Range</div>
+                    </div>
+                    <span class="entry-badge">Risk</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">មធ្យមជួរពិត — ជាសូចនាករដែលវាស់ភាពរស់រវើកនៃតម្លៃ (volatility) ដើម្បីជួយកំណត់ទំហំ stop loss និង take profit។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">ATR (Average True Range)</span> measures market volatility by calculating the average range between high and low prices over a set period (usually 14 periods). A high ATR means the market is volatile (wider stops needed). A low ATR means the market is calm (tighter stops possible). ATR doesn't show direction — only volatility. It's excellent for setting dynamic stop losses based on current market conditions.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "The <strong>14-period ATR</strong> on GBP/USD daily is 85 pips. This means on average, the pair moves 85 pips per day. I set my stop loss at 1.5x ATR (127 pips) to avoid getting stopped out by normal market noise. During news events, ATR might spike to 150+ pips, so I reduce my position size."
+                        </div>
+                        <div class="example-khmer">
+                            <strong>14-period ATR</strong> លើ GBP/USD daily គឺ 85 pips។ នេះមានន័យថាជាមធ្យម គូរនេះផ្លាស់ប្តូរ 85 pips ក្នុងមួយថ្ងៃ។ ខ្ញុំកំណត់ stop loss ខ្ញុំនៅ 1.5x ATR (127 pips) ដើម្បីជៀសវាងការត្រូវបាន stop ដោយសារសំឡេងរំខានធម្មតានៃទីផ្សារ។ ក្នុងពេលព្រឹត្តិការព័ត៌មាន ATR អាច spike ទៅ 150+ pips ដូច្នេះខ្ញុំបន្ថយទំហំទីតាំងរបស់ខ្ញុំ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 6: CANDLESTICK PATTERNS -->
+        <div class="section-header" id="candlestick">
+            <div class="section-number">06</div>
+            <h2>Candlestick Patterns</h2>
+            <div class="section-khmer">លំនាំទៀន</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="candlestick-intro">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Candlestick Basics</div>
+                        <div class="entry-phonetic">/ˈkæn.dəl.stɪk ˈbeɪ.sɪks/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">មូលដ្ឋានទៀន — ទៀនបង្ហាញតម្លៃបើក (open) ខ្ពស់បំផុត (high) ទាបបំផុត (low) និងបិទ (close)។ ទៀនបៃតង/ស = bullish ទៀនក្រហម/ខ្មៅ = bearish។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">candlestick</span> shows four prices for a specific time period: <strong>Open</strong> (starting price), <strong>High</strong> (highest price), <strong>Low</strong> (lowest price), and <strong>Close</strong> (ending price). The "body" is the range between open and close. The "wicks" (or shadows) show the high and low extremes. A <strong>green/white candle</strong> (close > open) = bullish. A <strong>red/black candle</strong> (close < open) = bearish. The size of the body and wicks reveals market sentiment and momentum.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "On the 1-hour chart, I saw a large <strong>green candle</strong> with a small upper wick — this means buyers controlled the entire hour, pushed price up strongly, and closed near the high. The small wick shows sellers couldn't push back much. This is strong bullish momentum."
+                        </div>
+                        <div class="example-khmer">
+                            លើផ្ទាំងក្រាហ្វិក 1 ម៉ោង ខ្ញុំបានឃើញ <strong>ទៀនបៃតង</strong> ធំមួយជាមួយ wick ខាងលើតូច — នេះមានន័យថាអ្នកទិញបានគ្រប់គ្រងមួយម៉ោងទាំងមូល រុញតម្លៃឡើងខ្លាំង ហើយបិទនៅជិតចំណុចខ្ពស់។ Wick តូចបង្ហាញថាអ្នកលក់មិនអាចរុញត្រឡប់មកវិញបានច្រើនទេ។ នេះជា momentum bullish ខ្លាំង។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="pinbar">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Pin Bar</div>
+                        <div class="entry-phonetic">/pɪn bɑːr/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ទៀនប៉ុល / ទៀនខ្ជាប់ — ជាទៀនដែលមានរាងដូចជាកាំបិត ជាមួយរាងកាយតូច និង wick វែងមួយខាង។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Pin Bar</span> (Pinocchio Bar) is a candle with a small body and a very long wick on one side. A <strong>bullish pin bar</strong> has a long lower wick (rejection of lower prices) and closes near the high. A <strong>bearish pin bar</strong> has a long upper wick (rejection of higher prices) and closes near the low. It shows that one side tried to push price but was strongly rejected — a powerful reversal signal when found at key levels.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "At the demand zone of 1.0800, a perfect <strong>bullish pin bar</strong> formed — price wicked down to 1.0795 but buyers aggressively pushed it back up to close at 1.0810. The long lower wick shows strong rejection of lower prices. I entered long immediately with my stop below the wick low at 1.0793."
+                        </div>
+                        <div class="example-khmer">
+                            នៅតំបន់តម្រូវការ 1.0800 ទៀន <strong>bullish pin bar</strong> ដ៏ល្អមួយបានបង្កើត — តម្លៃបាន wick ចុះទៅ 1.0795 ប៉ុន្តែអ្នកទិញបានរុញវាឡើងវិញយ៉ាងខ្លាំងដើម្បីបិទនៅ 1.0810។ Wick វែងខាងក្រោមបង្ហាញថាការបដិសេធតម្លៃទាបខ្លាំង។ ខ្ញុំបានបញ្ចូល long ភ្លាមៗជាមួយ stop ខាងក្រោម wick low នៅ 1.0793។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="engulfing">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Engulfing Pattern</div>
+                        <div class="entry-phonetic">/ɪnˈɡʌl.fɪŋ ˈpæt̬.ɚn/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">លំនាំប្រសព្វ — ជាលំនាំពីរទៀនដែលទៀនទីពីរមានរាងកាយធំជាង ហើយ "ប្រសព្វ" (cover) រាងកាយទីមួយទាំងស្រុង។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            An <span class="highlight">Engulfing Pattern</span> consists of two candles where the second candle's body completely "engulfs" (covers) the first candle's body. A <strong>Bullish Engulfing</strong> = small red candle followed by a large green candle that covers it completely. A <strong>Bearish Engulfing</strong> = small green candle followed by a large red candle. This shows a sudden shift in momentum — the second side has completely overpowered the first.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "After three small red candles, a massive <strong>bullish engulfing</strong> candle appeared at the support level. The green candle's body was 3x larger than the previous red candle and completely covered it. This showed that buyers had suddenly taken complete control. I entered long on the close of the engulfing candle."
+                        </div>
+                        <div class="example-khmer">
+                            បន្ទាប់ពីទៀនក្រហមតូចបី ទៀន <strong>bullish engulfing</strong> ដ៏ធំមួយបានលេចឡើងនៅកម្រិត support។ រាងកាយទៀនបៃតងធំជាងទៀនក្រហមមុន 3 ដង ហើយបានប្រសព្វវាទាំងស្រុង។ នេះបង្ហាញថាអ្នកទិញបានយកគ្រប់គ្រងទាំងស្រុងភ្លាមៗ។ ខ្ញុំបានបញ្ចូល long នៅពេលបិទនៃទៀន engulfing។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="doji">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Doji</div>
+                        <div class="entry-phonetic">/ˈdoʊ.dʒiː/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ទៀនដូជី — ជាទៀនដែលមានរាងកាយតូចបំផុត (open និង close ស្មើគ្នា ឬជិតស្មើ) ដែលបង្ហាញពីការមិនប្រាកដនិយម។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Doji</span> is a candle where the open and close prices are virtually the same, creating a very small or non-existent body. It represents indecision in the market — neither buyers nor sellers could gain control. A doji at the top of an uptrend may signal reversal (evening doji star). At the bottom of a downtrend, it may signal a bounce (morning doji star). The longer the wicks, the more significant the indecision.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "After a strong 200-pip rally, Gold formed a <strong>doji</strong> at $2,100 with long upper and lower wicks. The small body showed complete indecision — buyers couldn't push higher, sellers couldn't push lower. The next candle was a large red candle, confirming the reversal. I closed my longs and went short."
+                        </div>
+                        <div class="example-khmer">
+                            បន្ទាប់ពីការឡើងខ្លាំង 200 pips មាសបានបង្កើត <strong>doji</strong> នៅ $2,100 ជាមួយ wick ខាងលើ និងខាងក្រោមវែង។ រាងកាយតូចបង្ហាញពីការមិនប្រាកដនិយមទាំងស្រុង — អ្នកទិញមិនអាចរុញឡើងបានទៀត អ្នកលក់មិនអាចរុញចុះបានទេ។ ទៀនបន្ទាប់ជាទៀនក្រហមធំ ដែលបញ្ជាក់ការបង្វែរ។ ខ្ញុំបានបិទ longs របស់ខ្ញុំ ហើយចូល short។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="hammer">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Hammer & Shooting Star</div>
+                        <div class="entry-phonetic">/ˈhæm.ɚ/ & /ˈʃuː.t̬ɪŋ stɑːr/</div>
+                    </div>
+                    <span class="entry-badge">Core</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ទៀនញញួរ (Hammer) និង ផ្កាយធ្លាក់ (Shooting Star) — Hammer ជាទៀន bullish reversal ដែលមាន wick វែងខាងក្រោម។ Shooting Star ជាទៀន bearish reversal ដែលមាន wick វែងខាងលើ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Hammer</span> is a bullish reversal candle with a small body at the top and a long lower wick (at least 2x the body length). It forms at the bottom of downtrends, showing that sellers pushed price down but buyers fiercely rejected lower prices. A <span class="highlight">Shooting Star</span> is the opposite — a bearish reversal candle with a small body at the bottom and a long upper wick, forming at the top of uptrends. It shows buyers pushed up but sellers rejected higher prices.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "At the bottom of a 3-day downtrend, a perfect <strong>hammer</strong> formed — the body was only 5 pips but the lower wick was 25 pips. This showed that sellers tried hard but buyers completely rejected the down move. I entered long on the next candle's open with my stop below the hammer's low."
+                        </div>
+                        <div class="example-khmer">
+                            នៅខាងក្រោម downtrend 3 ថ្ងៃ ញញួរ (hammer) ដ៏ល្អមួយបានបង្កើត — រាងកាយមានតែ 5 pips ប៉ុន្តែ wick ខាងក្រោមវែង 25 pips។ នេះបង្ហាញថាអ្នកលក់បានព្យាយាមខ្លាំងប៉ុន្តែអ្នកទិញបានបដិសេធចលនាចុះទាំងស្រុង។ ខ្ញុំបានបញ្ចូល long នៅពេលបើកទៀនបន្ទាប់ជាមួយ stop ខាងក្រោម low របស់ hammer។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 7: ORDER TYPES -->
+        <div class="section-header" id="order">
+            <div class="section-number">07</div>
+            <h2>Order Types</h2>
+            <div class="section-khmer">ប្រភេទនៃការបញ្ជាទិញ</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="market-order">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Market Order</div>
+                        <div class="entry-phonetic">/ˈmɑːr.kɪt ˈɔːr.dɚ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">បញ្ជាទិញទីផ្សារ — ជាការទិញ ឬលក់ភ្លាមៗតាមតម្លៃទីផ្សារបច្ចុប្បន្ន។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Market Order</span> is an instruction to buy or sell immediately at the best available current price. It guarantees execution but not the price — especially in fast-moving markets, you might get "slippage" (a worse price than expected). Market orders are best used when you need to enter or exit quickly and price precision is less important than speed.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "News just broke that the Fed is cutting rates. I hit the <strong>market order</strong> button to buy Gold immediately at $2,045. The price was moving so fast that I got filled at $2,046.50 — that's $1.50 of slippage, but I didn't want to miss the move by waiting for a better price."
+                        </div>
+                        <div class="example-khmer">
+                            ព័ត៌មានទើបចេញថា Fed កំពុងកាត់បន្ថយអត្រាការប្រាក់។ ខ្ញុំបានចុចប៊ូតុង <strong>market order</strong> ដើម្បីទិញមាសភ្លាមៗនៅ $2,045។ តម្លៃកំពុងផ្លាស់ប្តូរលឿនណាស់ដល់ថ្នាក់ដែលខ្ញុំបានបំពេញនៅ $2,046.50 — នោះជា slippage $1.50 ប៉ុន្តែខ្ញុំមិនចង់ខកចាញ់ចលនានេះដោយការរង់ចាំតម្លៃល្អប្រសើរជាងនេះទេ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="limit-order">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Limit Order</div>
+                        <div class="entry-phonetic">/ˈlɪm.ɪt ˈɔːr.dɚ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">បញ្ជាទិញកំណត់ — ជាការទិញ ឬលក់ត្រឹមតែតម្លៃដែលបានកំណត់ ឬល្អជាងនោះ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Limit Order</span> is an instruction to buy or sell at a specific price or better. <strong>Buy Limit</strong> = place order below current price (you want to buy cheaper). <strong>Sell Limit</strong> = place order above current price (you want to sell higher). Limit orders guarantee the price but not execution — if price never reaches your level, the order won't fill. They're ideal for entering at support/resistance or order blocks.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "EUR/USD is at 1.0880, but I want to buy at the demand zone of 1.0850. I placed a <strong>buy limit order</strong> at 1.0850. The price dropped over the next 4 hours, hit my limit, and I got filled at exactly 1.0850. If I used a market order, I would have paid 1.0880 — 30 pips worse!"
+                        </div>
+                        <div class="example-khmer">
+                            EUR/USD ស្ថិតនៅ 1.0880 ប៉ុន្តែខ្ញុំចង់ទិញនៅតំបន់តម្រូវការ 1.0850។ ខ្ញុំបានដាក់ <strong>buy limit order</strong> នៅ 1.0850។ តម្លៃធ្លាក់ចុះក្នុង 4 ម៉ោងបន្ទាប់ ប៉ះ limit របស់ខ្ញុំ ហើយខ្ញុំបានបំពេញពិតប្រាកដនៅ 1.0850។ បើខ្ញុំប្រើ market order ខ្ញុំនឹងបានបង់ 1.0880 — អាក្រក់ជាង 30 pips!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="stop-order">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Stop Order (Stop Loss)</div>
+                        <div class="entry-phonetic">/stɑːp ˈɔːr.dɚ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">បញ្ជាទិញបញ្ឈប់ (Stop Loss) — ជាការបញ្ជាទិញដែលបិទការជួញដូរដោយស្វ័យប្រវត្តិពេលតម្លៃប៉ះកម្រិតដែលបានកំណត់ ដើម្បីកាត់បន្ថយការខាត។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Stop Loss (SL)</span> is an automatic order that closes your trade at a predetermined loss level to protect your account. It's your "insurance policy" against catastrophic losses. <strong>Buy Stop</strong> = order placed above current price (used to enter long on breakout). <strong>Sell Stop</strong> = placed below current price (used to enter short on breakdown). A stop loss should always be placed at a technical level (below support for longs, above resistance for shorts), never at a random pip distance.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I bought Gold at $2,040 and placed my <strong>stop loss</strong> at $2,025 — just below the bullish order block that caused the rally. If I'm wrong and price breaks below this block, the trade idea is invalid, and I accept the $15 loss. Without a stop loss, a 200-pip move against me could destroy 20% of my account."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានទិញមាសនៅ $2,040 ហើយដាក់ <strong>stop loss</strong> ខ្ញុំនៅ $2,025 — គ្រាន់តែខាងក្រោម bullish order block ដែលបង្កើតការឡើង។ បើខ្ញុំខុស ហើយតម្លៃបំបែកខាងក្រោម block នេះ គំនិតជួញដូរគឺមិនត្រឹមត្រូវ ហើយខ្ញុំទទួលយកការខាត $15។ ដោយគ្មាន stop loss ចលនា 200 pips ប្រឆាំងនឹងខ្ញុំអាចបំផ្លាញ 20% នៃគណនីខ្ញុំ។
+                        </div>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">⚠️ Golden Rule</div>
+                        NEVER trade without a stop loss. Even professional traders use stops. A trade without a stop loss is not trading — it's gambling.
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="take-profit">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Take Profit (TP)</div>
+                        <div class="entry-phonetic">/teɪk ˈprɑː.fɪt/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការយកចំណេញ — ជាការបញ្ជាទិញដែលបិទការជួញដូរដោយស្វ័យប្រវត្តិពេលតម្លៃប៉ះកម្រិតចំណេញដែលបានកំណត់។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Take Profit (TP)</span> is an automatic order that closes your trade when price reaches your predetermined profit target. It locks in gains and removes emotional decision-making. TP should be placed at logical technical levels: the next support/resistance, previous swing high/low, order block, or based on a minimum risk-to-reward ratio (typically 1:2 or 1:3). Never move your TP further away once set — that's greed talking.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I bought EUR/USD at 1.0850 with a stop loss at 1.0830 (20 pips risk). I set my <strong>take profit</strong> at 1.0890 — the next major resistance and a previous swing high. This gives me a 1:2 risk-to-reward ratio (20 pips risk, 40 pips reward). Even if I only win 50% of trades, I remain profitable."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានទិញ EUR/USD នៅ 1.0850 ជាមួយ stop loss នៅ 1.0830 (ហានិភ័យ 20 pips)។ ខ្ញុំកំណត់ <strong>take profit</strong> ខ្ញុំនៅ 1.0890 — resistance ធំបន្ទាប់ និង swing high មុន។ នេះផ្តល់ឱ្យខ្ញុំនូវអនុបាត risk-to-reward 1:2 (ហានិភ័យ 20 pips រង្វាន់ 40 pips)។ ទោះបីខ្ញុំឈ្នះតែ 50% នៃការជួញដូរក៏ដោយ ខ្ញុំនៅតែចំណេញ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="trailing-stop">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Trailing Stop</div>
+                        <div class="entry-phonetic">/ˈtreɪ.lɪŋ stɑːp/</div>
+                    </div>
+                    <span class="entry-badge">Advanced</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">បញ្ជាទិញតាមដាន — ជា stop loss ដែលផ្លាស់ប្តូរដោយស្វ័យប្រវត្តិតាមតម្លៃ ដើម្បីការពារចំណេញពីការបង្វែរ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Trailing Stop</span> is a dynamic stop loss that automatically moves with price as it moves in your favor. For example, a 50-pip trailing stop on a long position will move up 50 pips below the highest price reached. If price reverses by 50 pips, the trade closes. Trailing stops lock in profits while allowing you to ride trends, but they can also get you stopped out during normal pullbacks.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I entered long on Gold at $2,000 with a <strong>trailing stop</strong> of 30 pips. As price climbed to $2,020, $2,040, $2,060, my stop automatically moved to $2,030, $2,010, $2,030. When price finally reversed from $2,065, my stop closed the trade at $2,035, locking in $35 of profit. I didn't have to watch the screen!"
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានបញ្ចូល long លើមាសនៅ $2,000 ជាមួយ <strong>trailing stop</strong> 30 pips។ ពេលតម្លៃឡើងទៅ $2,020, $2,040, $2,060 stop ខ្ញុំបានផ្លាស់ប្តូរដោយស្វ័យប្រវត្តិទៅ $2,030, $2,010, $2,030។ ពេលតម្លៃបង្វែរពី $2,065 stop ខ្ញុំបានបិទការជួញដូរនៅ $2,035 ដោយចាក់សោចំណេញ $35។ ខ្ញុំមិនចាំបាច់មើលអេក្រង់ទេ!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 8: RISK MANAGEMENT -->
+        <div class="section-header" id="risk">
+            <div class="section-number">08</div>
+            <h2>Risk Management</h2>
+            <div class="section-khmer">ការគ្រប់គ្រងហានិភ័យ</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="risk-reward">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Risk-to-Reward Ratio (R:R)</div>
+                        <div class="entry-phonetic">/rɪsk tuː rɪˈwɔːrd ˈreɪ.ʃiː.oʊ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">អនុបាតហានិភ័យទៅរង្វាន់ — ជាការប្រៀបធៀបរវាងចំនួនទឹកប្រាក់ដែលអ្នកអាចខាត និងចំនួនទឹកប្រាក់ដែលអ្នករំពឹងចំណេញ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            The <span class="highlight">Risk-to-Reward Ratio</span> compares how much you stand to lose versus how much you stand to gain on a trade. A <strong>1:2 R:R</strong> means you risk $1 to potentially make $2. A <strong>1:3 R:R</strong> means risking $1 to make $3. Professional traders never take trades with less than 1:2 R:R. With a positive R:R, you can be profitable even with a win rate below 50%. This is the mathematical foundation of successful trading.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "My stop loss is 20 pips below entry and my take profit is 60 pips above entry. That's a <strong>1:3 risk-to-reward ratio</strong>. Even if I only win 4 out of 10 trades (40% win rate), I'm still profitable: 4 wins x 60 pips = +240 pips, 6 losses x 20 pips = -120 pips. Net result: +120 pips."
+                        </div>
+                        <div class="example-khmer">
+                            Stop loss របស់ខ្ញុំនៅ 20 pips ខាងក្រោមចំណុចចូល ហើយ take profit ខ្ញុំនៅ 60 pips លើចំណុចចូល។ នោះជា <strong>អនុបាតហានិភ័យទៅរង្វាន់ 1:3</strong>។ ទោះបីខ្ញុំឈ្នះតែ 4 ក្នុងចំណោម 10 ការជួញដូរ (អត្រាឈ្នះ 40%) ខ្ញុំនៅតែចំណេញ 4 ឈ្នះ x 60 pips = +240 pips, 6 ខាត x 20 pips = -120 pips។ លទ្ធផលសរុប +120 pips។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="risk-percent">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Risk Per Trade (%)</div>
+                        <div class="entry-phonetic">/rɪsk pɚ treɪd/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ភាគរយហានិភ័យក្នុងមួយការជួញដូរ — ជាចំនួនភាគរយនៃគណនីដែលអ្នកហានិភ័យក្នុងមួយការជួញដូរ (ជាធម្មតា 1-2%)។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Risk Per Trade</span> is the percentage of your total account balance that you are willing to lose on a single trade. The golden rule is <strong>1-2% per trade</strong>. This means if you have a $1,000 account and risk 1%, your maximum loss per trade is $10. Even after 10 consecutive losses, you only lose 10% of your account — you can recover. Risking 10% per trade means 10 losses in a row wipes out your account. Position sizing is calculated backward from your risk percentage and stop loss distance.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "With my $5,000 account, I risk <strong>1% per trade</strong> = $50 maximum loss. My stop loss is 25 pips away. So my position size is: $50 ÷ 25 pips = $2 per pip = 0.2 lots. If the trade hits my stop, I lose exactly $50 (1%). If it hits my 1:3 target, I make $150 (3%)."
+                        </div>
+                        <div class="example-khmer">
+                            ជាមួយគណនី $5,000 របស់ខ្ញុំ ខ្ញុំហានិភ័យ <strong>1% ក្នុងមួយការជួញដូរ</strong> = ការខាតអតិបរមា $50។ Stop loss ខ្ញុំនៅឆ្ងាយ 25 pips។ ដូច្នេះទំហំទីតាំងរបស់ខ្ញុំគឺ $50 ÷ 25 pips = $2 ក្នុងមួយ pip = 0.2 lots។ បើការជួញដូរប៉ះ stop ខ្ញុំ ខ្ញុំខាតពិតប្រាកដ $50 (1%)។ បើវាប៉ះគោលដៅ 1:3 របស់ខ្ញុំ ខ្ញុំចំណេញ $150 (3%)។
+                        </div>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">💡 The 1% Rule</div>
+                        If you risk 1% per trade and have a 50% win rate with 1:2 R:R, you only need a 33% win rate to be profitable. Risk management is what separates traders from gamblers.
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="drawdown">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Drawdown</div>
+                        <div class="entry-phonetic">/ˈdrɑː.daʊn/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការធ្លាក់ចុះទឹកប្រាក់ — ជាចំនួនភាគរយដែលគណនីរបស់អ្នកធ្លាក់ចុះពីចំណុចខ្ពស់បំផុត។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Drawdown</span> is the peak-to-trough decline in your account balance during a specific period, expressed as a percentage. <strong>Max Drawdown</strong> is the largest drop from peak to bottom you've ever experienced. It's the ultimate measure of risk. A strategy with 50% annual returns but 40% max drawdown is much riskier than one with 30% returns and 10% drawdown. Professional traders keep max drawdown under 20%. If your drawdown exceeds 25%, you should stop trading and review your strategy.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "My account peaked at $10,000, then after a losing streak it dropped to $8,500. My <strong>drawdown</strong> is 15% ($1,500 loss from peak). My maximum drawdown ever was 22% — that happened during my first month when I didn't use proper risk management. Now I never let drawdown exceed 10% before reducing position size."
+                        </div>
+                        <div class="example-khmer">
+                            គណនីខ្ញុំបានឡើងដល់កំពូល $10,000 បន្ទាប់មកបន្ទាប់ពីខាតបន្តគ្នាវាធ្លាក់ចុះទៅ $8,500។ <strong>drawdown</strong> របស់ខ្ញុំគឺ 15% (ការខាត $1,500 ពីកំពូល)។ ការធ្លាក់ចុះអតិបរមាធំបំផុតរបស់ខ្ញុំគឺ 22% — វាបានកើតឡើងក្នុងខែដំបូងរបស់ខ្ញុំពេលដែលខ្ញុំមិនបានប្រើការគ្រប់គ្រងហានិភ័យត្រឹមត្រូវ។ ឥឡូវខ្ញុំមិនដែលឱ្យ drawdown លើសពី 10% មុនពេលបន្ថយទំហំទីតាំងទេ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="correlation">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Correlation</div>
+                        <div class="entry-phonetic">/ˌkɔːr.əˈleɪ.ʃən/</div>
+                    </div>
+                    <span class="entry-badge">Advanced</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការទំនាក់ទំនង — ជាកម្រិតដែលទ្រព្យសកម្មពីរផ្លាស់ប្តូរតាមទិសដៅដូចគ្នា ឬផ្ទុយគ្នា។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Correlation</span> measures how closely two assets move together. <strong>Positive correlation (+1)</strong> = they move in the same direction (e.g., EUR/USD and GBP/USD). <strong>Negative correlation (-1)</strong> = they move in opposite directions (e.g., USD/JPY and Gold). <strong>No correlation (0)</strong> = no relationship. Understanding correlation prevents you from accidentally doubling your risk by trading highly correlated pairs simultaneously. It also helps with diversification.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I was long on both EUR/USD and GBP/USD, not realizing they have a <strong>90% positive correlation</strong>. When USD strengthened, both trades lost simultaneously — I essentially risked 2% on what was really one trade. Now I check correlations before taking multiple positions. I pair a EUR/USD long with a USD/CHF short for better diversification."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបាន long លើទាំង EUR/USD និង GBP/USD ដោយមិនដឹងថាពួកវាមាន <strong>correlation វិជ្ជមាន 90%</strong>។ ពេល USD ខ្លាំងឡើង ការជួញដូរទាំងពីរបានខាតជាមួយគ្នា — ខ្ញុំបានហានិភ័យ 2% លើអ្វីដែលពិតជាការជួញដូរតែមួយ។ ឥឡូវខ្ញុំពិនិត្យ correlations មុនពេលធ្វើទីតាំងច្រើន។ ខ្ញុំផ្គូផ្គង long EUR/USD ជាមួយ short USD/CHF សម្រាប់ diversification ល្អប្រសើរ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 9: TRADING PSYCHOLOGY -->
+        <div class="section-header" id="psychology">
+            <div class="section-number">09</div>
+            <h2>Trading Psychology</h2>
+            <div class="section-khmer">ចិត្តសាស្រ្តនៃការជួញដូរ</div>
+        </div>
+        <div class="section">
+
+            <div class="entry" id="fomo">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">FOMO</div>
+                        <div class="entry-phonetic">Fear Of Missing Out</div>
+                    </div>
+                    <span class="entry-badge">Psychology</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការភ័យខ្លាចខកចាញ់ — ជាអារម្មណ៍ភ័យខ្លាចដែលអ្នកនឹងខកចាញ់ឱកាសចំណេញ ធ្វើឱ្យអ្នកបញ្ចូលការជួញដូរដោយមិនបានគិតពិចារណា។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">FOMO (Fear Of Missing Out)</span> is the emotional urge to enter a trade because you see price moving strongly without you. It causes traders to chase price, enter at terrible prices, ignore their trading plan, and take impulsive trades. FOMO is one of the biggest account killers. The cure: trust your plan. If you missed the move, there will always be another one. Never chase — wait for your setup.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold surged 50 pips in 10 minutes and I felt <strong>FOMO</strong> kicking in — 'What if it keeps going to $2,100?' I entered a buy at $2,045 without any setup. Price immediately reversed and hit my stop at $2,030. I lost 1% on pure emotion. The lesson: if you don't have a plan, you don't have a trade."
+                        </div>
+                        <div class="example-khmer">
+                            មាសឡើង 50 pips ក្នុង 10 នាទី ហើយខ្ញុំបានដឹងថា <strong>FOMO</strong> កំពុងចូលមក — 'តើវានឹងបន្តទៅ $2,100 ឬ?' ខ្ញុំបានបញ្ចូលទិញនៅ $2,045 ដោយគ្មាន setup ណាមួយទេ។ តម្លៃបង្វែរភ្លាមៗ ហើយប៉ះ stop ខ្ញុំនៅ $2,030។ ខ្ញុំបានខាត 1% លើអារម្មណ៍សុទ្ធសាធ។ មេរៀន។ បើអ្នកមិនមានផែនការ អ្នកមិនមានការជួញដូរទេ។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="revenge">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Revenge Trading</div>
+                        <div class="entry-phonetic">/rɪˈvendʒ ˈtreɪ.dɪŋ/</div>
+                    </div>
+                    <span class="entry-badge">Psychology</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការជួញដូរសងសឹក — ជាការបញ្ចូលការជួញដូរបន្ទាន់បន្ទាប់ពីខាត ដើម្បីព្យាយាមទាញយកប្រាក់ដែលបានបាត់បង់វិញ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Revenge Trading</span> is the destructive habit of immediately taking another trade after a loss, often with increased risk, to try to "win back" the lost money. It's driven by anger, frustration, and ego. Revenge traders abandon their plans, increase lot sizes, and take low-quality setups. This is how small losses turn into account-destroying drawdowns. The only cure: step away from the screen after a loss. Take a 30-minute break minimum.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I lost 1% on a Gold trade because my stop was too tight. Angry, I immediately entered another trade with <strong>double the lot size</strong> — 'I'll make it back quickly.' The trade also lost. Now I was down 3%. I entered a third trade, even bigger. It lost too. In 2 hours, I destroyed 15% of my account through pure revenge trading. I learned the hard way: after any loss, I close the platform for at least 1 hour."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានខាត 1% លើការជួញដូរមាសពីព្រោះ stop ខ្ញុំតឹងពេក។ ខឹង ខ្ញុំបានបញ្ចូលការជួញដូរមួយទៀតភ្លាមៗជាមួយ <strong>ទំហំ lot ទ្វេដង</strong> — 'ខ្ញុំនឹងទាញវាត្រឡប់មកវិញយ៉ាងលឿន'។ ការជួញដូរនោះក៏ខាតដែរ។ ឥឡូវខ្ញុំធ្លាក់ចុះ 3%។ ខ្ញុំបានបញ្ចូលការជួញដូរទីបី ធំជាងទៀត។ វាក៏ខាតដែរ។ ក្នុង 2 ម៉ោង ខ្ញុំបានបំផ្លាញ 15% នៃគណនីខ្ញុំតាមរយៈការជួញដូរសងសឹកសុទ្ធសាធ។ ខ្ញុំបានរៀនតាមវិធីខ្លាំង។ បន្ទាប់ពីការខាតណាមួយ ខ្ញុំបិទ platform យ៉ាងតិច 1 ម៉ោង។
+                        </div>
+                    </div>
+                    <div class="note-box">
+                        <div class="note-label">🛑 STOP Rule</div>
+                        After 2 consecutive losses, STOP trading for the day. Your emotions are compromised. The market will be there tomorrow.
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="overtrading">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Overtrading</div>
+                        <div class="entry-phonetic">/ˌoʊ.vɚˈtreɪ.dɪŋ/</div>
+                    </div>
+                    <span class="entry-badge">Psychology</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការជួញដូរច្រើនពេក — ជាការបញ្ចូលការជួញដូរច្រើនពេក ឬជាមួយទំហំធំពេក ដោយសារភាពធុញទ្រាន់ ឬចង់ចំណេញលឿន។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Overtrading</span> means taking too many trades, trading too large position sizes, or trading when no valid setup exists. It's often caused by boredom (sitting in front of charts with no plan), greed (trying to double your account quickly), or addiction (the thrill of being in a trade). Overtrading increases transaction costs (spreads/commissions), dilutes focus, and leads to poor decision-making. Quality over quantity — 2-3 high-quality trades per week beat 20 random trades.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I used to take 10+ trades per day because I was bored watching charts. Most were low-quality setups with weak confluence. My win rate was 30% and I was losing money consistently. Now I follow a strict rule: <strong>maximum 3 trades per day</strong>, only A+ setups with 3+ confluences. My win rate jumped to 55% and I'm finally profitable."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំធ្លាប់បានធ្វើ 10+ ការជួញដូរក្នុងមួយថ្ងៃពីព្រោះខ្ញុំធុញទ្រាន់ក្នុងការមើលក្រាហ្វិក។ ភាគច្រើនជា setup ដែលមានគុណភាពទាបជាមួយ confluence ខ្សោយ។ អត្រាឈ្នះរបស់ខ្ញុំគឺ 30% ហើយខ្ញុំបានខាតប្រាក់ជាប្រចាំ។ ឥឡូវខ្ញុំតាមដានច្បាប់តឹងរ៉ឹង៖ <strong>អតិបរមា 3 ការជួញដូរក្នុងមួយថ្ងៃ</strong> តែ setup A+ ជាមួយ confluence 3+ ប៉ុណ្ណោះ។ អត្រាឈ្នះរបស់ខ្ញុំបានឡើងដល់ 55% ហើយខ្ញុំចាប់ផ្តើមចំណេញជាលើកដំបូង។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="discipline">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Discipline & Patience</div>
+                        <div class="entry-phonetic">/ˈdɪs.ə.plɪn/ & /ˈpeɪ.ʃəns/</div>
+                    </div>
+                    <span class="entry-badge">Psychology</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">វិន័យ និង ការអត់ធ្មត់ — ជាគុណធម៌សំខាន់បំផុតក្នុងការជួញដូរ។ វិន័យ = ធ្វើតាមផែនការ។ ការអត់ធ្មត់ = រង់ចាំ setup ត្រឹមត្រូវ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Discipline</span> is the ability to follow your trading plan exactly — taking only your defined setups, using proper risk management, and not deviating due to emotions. <span class="highlight">Patience</span> is the ability to wait for high-probability setups instead of forcing trades. Together, they are the #1 determinant of trading success. A mediocre strategy with perfect discipline will outperform a perfect strategy with poor discipline. Trading is 20% strategy, 80% psychology.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Last Monday, I sat in front of my charts for 6 hours and saw zero valid setups. My old self would have forced a trade out of boredom. But with <strong>discipline</strong>, I closed the platform and went for a walk. Tuesday morning, a perfect A+ setup appeared at the London open — a sweep of Asian lows into a 1-hour order block with FVG confluence. I took it with 1% risk and made 3%. Patience paid off."
+                        </div>
+                        <div class="example-khmer">
+                            "ថ្ងៃចន្ទសប្តាហ៍មុន ខ្ញុំបានអង្គុយមុខក្រាហ្វិករបស់ខ្ញុំអស់ 6 ម៉ោង ហើយមិនឃើញ setup ត្រឹមត្រូវណាមួយទេ។ ខ្លួនខ្ញុំពីមុននឹងបានបង្ខំការជួញដូរមួយដោយសារធុញទ្រាន់។ ប៉ុន្តែជាមួយ <strong>វិន័យ</strong> ខ្ញុំបានបិទ platform ហើយដើរលេង។ ព្រឹកថ្ងៃអង្គារ setup A+ ដ៏ល្អមួយបានលេចឡើងនៅពេលបើកទីក្រុងឡុងដ៍ — ការលុបចំណុចទាបអាស៊ីចូលទៅ 1-hour order block ជាមួយ confluence FVG។ ខ្ញុំបានយកវាជាមួយហានិភ័យ 1% ហើយចំណេញ 3%។ ការអត់ធ្មត់បានបង់សំណង។"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- CHAPTER 10: ADVANCED TERMS -->
+        <div class="section-header" id="advanced">
+            <div class="section-number">10</div>
+            <h2>Advanced Terms</h2>
+            <div class="section-khmer">ពាក្យបច្ចេកទេសកម្រិតខ្ពស់</div>
+        </div>
+        <div class="section">
+            
+            <div class="entry" id="confluence">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Confluence</div>
+                        <div class="entry-phonetic">/ˈkɑːn.fluː.əns/</div>
+                    </div>
+                    <span class="entry-badge">Advanced</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការប្រសូត្រគ្នា / ការផ្តើមគ្នា — ជាពេលដែលសញ្ញាជាច្រើនបង្ហាញទិសដៅដូចគ្នានៅតំបន់តែមួយ ធ្វើឱ្យការជួញដូរមានភាពជឿនលឿនខ្លាំងជាង។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Confluence</span> occurs when multiple technical factors align at the same price level, increasing the probability of a successful trade. Examples of confluence: price at support + bullish order block + Fibonacci 61.8% + bullish divergence on RSI. The more confluences, the higher the conviction. Professional traders only take A+ setups with 3+ confluences.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "My best trade had <strong>4 confluences</strong>: (1) price at daily support, (2) 1-hour bullish order block, (3) 61.8% Fibonacci retracement, and (4) RSI oversold at 28. With this much alignment, my confidence was high. I risked 1.5% and made 4.5% — a 1:3 R:R winner."
+                        </div>
+                        <div class="example-khmer">
+                            ការជួញដូរល្អបំផុតរបស់ខ្ញុំមាន <strong>confluence 4</strong>៖ (1) តម្លៃនៅ support ប្រចាំថ្ងៃ (2) 1-hour bullish order block (3) Fibonacci retracement 61.8% និង (4) RSI oversold នៅ 28។ ជាមួយការត្រឹមត្រូវច្រើនបែបនេះ ភាពជឿដឹងរបស់ខ្ញុំខ្ពស់។ ខ្ញុំហានិភ័យ 1.5% ហើយចំណេញ 4.5% — ជាអ្នកឈ្នះ 1:3 R:R។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="sweep">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Liquidity Sweep</div>
+                        <div class="entry-phonetic">/lɪˈkwɪd.ə.t̬i swiːp/</div>
+                    </div>
+                    <span class="entry-badge">SMC</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការលុបសាច់ប្រាក់ហូរ — ជាពេលដែលតម្លៃប៉ះកម្រិតសាច់ប្រាក់ហូរ (EQH/EQL, ចំណុចខ្ពស់/ទាបមុន) បន្ទាប់មកបង្វែរភ្លាមៗ។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Liquidity Sweep</span> (also called "sweep" or "run on liquidity") occurs when price briefly pushes beyond a key level (equal highs, equal lows, previous day high/low) to trigger stop losses and pending orders, then immediately reverses. This is how smart money collects orders before moving price in the opposite direction. A sweep followed by a CHoCH is one of the highest-probability entry signals in SMC trading.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Price pushed above the EQH at 1.0900 by just 3 pips, triggered all the buy stops, then crashed down 100 pips. This was a classic <strong>liquidity sweep</strong> — smart money grabbed the liquidity above the highs so they could sell into it. I entered short after the CHoCH below 1.0880."
+                        </div>
+                        <div class="example-khmer">
+                            តម្លៃបានរុញលើ EQH នៅ 1.0900 តែ 3 pips បានធ្វើឱ្យ buy stops ទាំងអស់ធ្វើការ បន្ទាប់មកធ្លាក់ចុះ 100 pips។ នេះជា <strong>liquidity sweep</strong> ប្រភេទពិតប្រាកដ — ប្រាក់ឆ្លាតបានយកសាច់ប្រាក់ហូរលើចំណុចខ្ពស់ដើម្បីពួកគេអាចលក់ចូល។ ខ្ញុំបានបញ្ចូល short បន្ទាប់ពី CHoCH ខាងក្រោម 1.0880។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="ote">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">OTE</div>
+                        <div class="entry-phonetic">Optimal Trade Entry</div>
+                    </div>
+                    <span class="entry-badge">ICT</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ចំណុចចូលជួញដូរប្រសើរបំផុត — ជាកម្រិត Fibonacci (ជាធម្មតា 62-79%) ដែល ICT ប្រើដើម្បីរកកន្លែងចូលដ៏ល្អបំផុតក្នុងតំបន់តម្រូវការ/ផ្គត់ផ្គង់។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">OTE (Optimal Trade Entry)</span> is an ICT concept referring to the ideal price zone within a premium/discount array (supply/demand zone) where you should enter a trade. In ICT methodology, OTE typically falls between the <strong>62% and 79% Fibonacci retracement</strong> of the previous impulsive move. Entering at OTE gives you the tightest stop loss and best risk-to-reward ratio within the zone.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "After the bullish impulse from 1.0800 to 1.0900, price pulled back into the demand zone. The <strong>OTE</strong> was at 1.0822 (70.5% Fibonacci). Instead of entering at the top of the zone (1.0840), I waited for price to reach the OTE. My stop was only 15 pips instead of 35 pips, giving me a much better R:R."
+                        </div>
+                        <div class="example-khmer">
+                            បន្ទាប់ពី impulse bullish ពី 1.0800 ទៅ 1.0900 តម្លៃបានធ្លាក់ចុះមកតំបន់តម្រូវការ។ <strong>OTE</strong> នៅ 1.0822 (Fibonacci 70.5%)។ ជំនួសឱ្យការបញ្ចូលនៅខាងលើតំបន់ (1.0840) ខ្ញុំបានរង់ចាំតម្លៃឈានដល់ OTE។ Stop ខ្ញុំមានតែ 15 pips ជំនួសឱ្យ 35 pips ធ្វើឱ្យមាន R:R ល្អប្រសើរជាងច្រើន។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="premium-discount">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Premium & Discount</div>
+                        <div class="entry-phonetic">/ˈpriː.mi.əm/ & /ˈdɪs.kaʊnt/</div>
+                    </div>
+                    <span class="entry-badge">ICT</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">តំបន់ប្រអប់ (Premium) និង តំបន់បញ្ចុះតម្លៃ (Discount) — Premium ជាតំបន់ខាងលើជួរ (លក់) Discount ជាតំបន់ខាងក្រោមជួរ (ទិញ)។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            In ICT, the <span class="highlight">Premium</span> is the upper half of a trading range — prices here are considered "expensive" and favorable for selling. The <span class="highlight">Discount</span> is the lower half — prices here are "cheap" and favorable for buying. The equilibrium (middle) is the 50% level. ICT traders look to buy in the discount array and sell in the premium array. This ensures you're always entering at favorable prices, not chasing.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Gold's range was $2,000 to $2,100. The <strong>premium array</strong> is $2,050-$2,100 (sell zone). The <strong>discount array</strong> is $2,000-$2,050 (buy zone). When price reached $2,080, I knew it was in premium — time to look for shorts. When it hit $2,020, it was in discount — time to look for longs."
+                        </div>
+                        <div class="example-khmer">
+                            ជួររបស់មាសគឺ $2,000 ដល់ $2,100។ <strong>premium array</strong> គឺ $2,050-$2,100 (តំបន់លក់)។ <strong>discount array</strong> គឺ $2,000-$2,050 (តំបន់ទិញ)។ ពេលតម្លៃឈានដល់ $2,080 ខ្ញុំដឹងថាវាស្ថិតនៅក្នុង premium — ពេលស្វែងរក shorts។ ពេលវាប៉ះ $2,020 វាស្ថិតនៅក្នុង discount — ពេលស្វែងរក longs។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="slippage">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Slippage</div>
+                        <div class="entry-phonetic">/ˈslɪp.ɪdʒ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការរអិលតម្លៃ — ជាករណីដែលអ្នកបានបំពេញតម្លៃខុសពីអ្វីដែលអ្នកបានរំពឹង ជាធម្មតាក្នុងពេលទីផ្សារលឿន។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Slippage</span> occurs when your trade is executed at a different price than expected. It usually happens during high volatility (news releases, market opens) when the price moves so fast that your order gets filled at the next available price. Slippage can be positive (better price) or negative (worse price). Using limit orders instead of market orders eliminates negative slippage.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I placed a market buy on EUR/USD at 1.0850, but due to NFP news volatility, I got filled at <strong>1.0854</strong> — 4 pips of negative slippage. On a 1.0 lot trade, that's $40 extra lost. Now during news, I only use limit orders to avoid slippage entirely."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានដាក់ market buy លើ EUR/USD នៅ 1.0850 ប៉ុន្តែដោយសារភាពរស់រវើកនៃព័ត៌មាន NFP ខ្ញុំបានបំពេញនៅ <strong>1.0854</strong> — slippage អវិជ្ជមាន 4 pips។ លើការជួញដូរ 1.0 lot នោះជា $40 បាត់បង់បន្ថែម។ ឥឡូវក្នុងពេលព័ត៌មាន ខ្ញុំប្រើតែ limit orders ដើម្បីជៀសវាង slippage ទាំងស្រុង។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="backtesting">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Backtesting</div>
+                        <div class="entry-phonetic">/ˈbækˌtes.t̬ɪŋ/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ការធ្វើតេស្តថយក្រោយ — ជាការសាកល្បងយុទ្ធសាស្រ្តជួញដូរលើទិន្នន័យប្រវត្តិសាស្រ្ត ដើម្បីឃើញថាតើវាដំណើរការយ៉ាងម៉េច។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            <span class="highlight">Backtesting</span> is the process of testing your trading strategy on historical price data to see how it would have performed in the past. It helps you understand your strategy's win rate, average R:R, max drawdown, and profitability before risking real money. You can backtest manually by scrolling through charts or use software like TradingView's strategy tester. Every profitable strategy must pass at least 100+ trade backtests.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "Before trading my SMC strategy live, I spent 2 weeks <strong>backtesting</strong> it on 6 months of EUR/USD data. I took 150 paper trades, recorded every entry, stop, target, and outcome. The results: 52% win rate, 1:2.5 average R:R, max drawdown 8%. Only after seeing these positive stats did I start trading with real money."
+                        </div>
+                        <div class="example-khmer">
+                            មុនពេលជួញដូរ strategy SMC របស់ខ្ញុំផ្ទាល់ ខ្ញុំបានចំណាយពេល 2 សប្តាហ៍ <strong>backtesting</strong> វាលើទិន្នន័យ EUR/USD 6 ខែ។ ខ្ញុំបានធ្វើ 150 ការជួញដូរក្រដាស កត់ត្រាចូល ឈប់ គោលដៅ និងលទ្ធផលទាំងអស់។ លទ្ធផល៖ អត្រាឈ្នះ 52% មធ្យម R:R 1:2.5 drawdown អតិបរមា 8%។ មានតែបន្ទាប់ពីបានឃើញស្ថិតិវិជ្ជមានទាំងនេះទេ ដែលខ្ញុំបានចាប់ផ្តើមជួញដូរជាមួយប្រាក់ពិត។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="journaling">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Trading Journal</div>
+                        <div class="entry-phonetic">/ˈtreɪ.dɪŋ ˈdʒɝː.nəl/</div>
+                    </div>
+                    <span class="entry-badge">Essential</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">សៀវភៅកត់ត្រាការជួញដូរ — ជាការកត់ត្រារាល់ការជួញដូររបស់អ្នក ដើម្បីវិភាគ និងកែលម្អយុទ្ធសាស្រ្ត។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Trading Journal</span> is a detailed record of every trade you take, including: entry price, stop loss, take profit, position size, setup type, confluences, emotions before/during/after the trade, screenshots, and outcome. Reviewing your journal weekly reveals patterns in your mistakes and strengths. It's the #1 tool for improving as a trader. You can't improve what you don't measure.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "After reviewing my <strong>trading journal</strong> for the month, I noticed a pattern: 80% of my losses came from trades I took after 3 PM (when I was tired). I also saw that my win rate on order block setups was 65%, but on FVG setups only 40%. I immediately stopped trading after 3 PM and focused only on order blocks. My results improved 30% the next month."
+                        </div>
+                        <div class="example-khmer">
+                            បន្ទាប់ពីពិនិត្យ <strong>សៀវភៅការជួញដូរ</strong> របស់ខ្ញុំសម្រាប់ខែនេះ ខ្ញុំបានកត់សម្គាល់លំនាំមួយ៖ 80% នៃការខាតរបស់ខ្ញុំមកពីការជួញដូរដែលខ្ញុំបានធ្វើបន្ទាប់ពី 3 PM (ពេលខ្ញុំហត់)។ ខ្ញុំក៏បានឃើញថាអត្រាឈ្នះរបស់ខ្ញុំលើ setup order block គឺ 65% ប៉ុន្តែលើ setup FVG តែ 40%។ ខ្ញុំបានបញ្ឈប់ការជួញដូរបន្ទាប់ពី 3 PM ភ្លាម ហើយផ្តោតតែលើ order blocks។ លទ្ធផលរបស់ខ្ញុំបានកើនឡើង 30% ខែបន្ទាប់។
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry" id="prop-firm">
+                <div class="entry-header">
+                    <div>
+                        <div class="entry-term">Prop Firm / Challenge</div>
+                        <div class="entry-phonetic">/prɑːp fɝːm/ /ˈtʃæl.ɪndʒ/</div>
+                    </div>
+                    <span class="entry-badge">Advanced</span>
+                </div>
+                <div class="entry-body">
+                    <div class="khmer-box">
+                        <div class="khmer-label">Khmer Meaning / ន័យជាភាសាខ្មែរ</div>
+                        <div class="khmer-text">ក្រុមហ៊ុនផ្តល់ប្រាក់ដើម / ប្រឡង — ជាក្រុមហ៊ុនដែលអនុញ្ញាតឱ្យអ្នកប្រឡងដើម្បីទទួលបានគណនីជួញដូរដែលមានប្រាក់របស់ក្រុមហ៊ុន ហើយចែកចំណេញជាមួយអ្នក។</div>
+                    </div>
+                    <div class="definition">
+                        <div class="definition-label">Definition</div>
+                        <div class="definition-text">
+                            A <span class="highlight">Prop Firm (Proprietary Trading Firm)</span> offers traders a "challenge" — you pay a fee to prove your trading skills on a demo account with specific rules (e.g., 10% profit target, 5% max daily loss, 10% max total loss). If you pass, you get a funded account ($10K-$200K) to trade with the firm's capital. You keep 70-90% of profits. Popular prop firms: FTMO, MyForexFunds, The5ers, True Forex Funds. It's a way to trade large capital without risking your own money.
+                        </div>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-label">📌 Example / ឧទាហរណ៍</div>
+                        <div class="example-text">
+                            "I paid $500 for a <strong>$100K prop firm challenge</strong>. The rules: reach 10% profit ($10,000) within 30 days, never lose more than 5% in a day, and keep max drawdown under 10%. I passed in 18 days using my SMC strategy with strict 1% risk per trade. Now I trade a $100K account and keep 85% of all profits. Best investment ever."
+                        </div>
+                        <div class="example-khmer">
+                            ខ្ញុំបានបង់ $500 សម្រាប់ <strong>ប្រឡង prop firm $100K</strong>។ ច្បាប់៖ ឈានដល់ 10% ចំណេញ ($10,000) ក្នុងរយៈពេល 30 ថ្ងៃ កុំឱ្យខាតលើស 5% ក្នុងមួយថ្ងៃ ហើយរក្សា drawdown អតិបរមាក្រោម 10%។ ខ្ញុំបានជាប់ក្នុងរយៈពេល 18 ថ្ងៃដោយប្រើ strategy SMC របស់ខ្ញុំជាមួយហានិភ័យតឹង 1% ក្នុងមួយការជួញដូរ។ ឥឡូវខ្ញុំជួញដូរគណនី $100K ហើយរក្សា 85% នៃចំណេញទាំងអស់។ ការវិនិយោគល្អបំផុតដែលធ្លាប់មាន។
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 60px 50px; text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 20px;">📘</div>
+            <h2 style="font-family: 'Merriweather', serif; font-size: 28px; margin-bottom: 15px;">End of Book</h2>
+            <div style="font-size: 16px; opacity: 0.8; margin-bottom: 10px;">សៀវភៅបញ្ចប់</div>
+            <div style="width: 60px; height: 3px; background: var(--accent); margin: 20px auto;"></div>
+            <p style="font-size: 14px; opacity: 0.7; max-width: 500px; margin: 0 auto; line-height: 1.8;">
+                "Trading is not about being right. It's about making money when you're right and losing little when you're wrong."<br><br>
+                Remember: Master the basics. Respect risk. Stay disciplined. The market rewards patience.<br><br>
+                ចងចាំ៖ សិក្សាមូលដ្ឋាន។ គោរពហានិភ័យ។ រក្សាវិន័យ។ ទីផ្សារបង់សំណងឱ្យការអត់ធ្មត់។
+            </p>
+            <div style="margin-top: 30px; font-size: 12px; opacity: 0.5;">
+                The Complete Trading Dictionary for Beginners | វចនានុក្រមពេញលេញសម្រាប់អ្នកចាប់ផ្តើម
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
